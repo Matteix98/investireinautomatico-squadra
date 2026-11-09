@@ -4,7 +4,7 @@ Ogni bozza passa da qui prima che la veda una persona.
 Uso da riga di comando:
     python strumenti/controlli.py <file.md> [--link]
 Stampa un elenco JSON di problemi {codice, messaggio}.
-Codice di uscita: 0 nessun problema, 1 almeno un problema, 2 uso errato.
+Codice di uscita: 0 nessun problema, 1 almeno un problema, 2 uso errato o file non UTF-8.
 Con --link controlla anche i link (richiede la rete) e segnala LINK_ROTTO.
 """
 import json
@@ -14,10 +14,9 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
-import requests
-
 MIN_PAROLE = 900
 TIMEOUT_LINK = 10
+STATI_RIPROVA_CON_GET = (403, 405, 503)
 
 FRASI_VIETATE = [
     "rendimento garantito",
@@ -27,7 +26,7 @@ FRASI_VIETATE = [
     "non puoi perdere",
 ]
 DISCLAIMER = "non e' consulenza finanziaria"
-MARCATORI_AFFILIAZIONE = ("amazon.", "amzn.to", "refnocode")
+MARCATORI_AFFILIAZIONE = ("amazon.", "amzn.to", "amzn.eu", "amzn.com", "refnocode")
 
 RE_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 # Cellulari (3xx) e fissi (0x...) italiani, con prefisso +39 / 0039 facoltativo.
@@ -46,11 +45,11 @@ class Problema:
 
 
 def _normalizza(testo: str) -> str:
-    """Minuscolo, spazi unificati, 'è' e apostrofi tipografici resi come "e'"."""
+    """Minuscolo, spazi unificati; 'è', 'é' e apostrofi tipografici resi come "e'"."""
     t = unicodedata.normalize("NFC", testo).lower()
     for apostrofo in ("’", "‘", "ʼ", "`", "´"):
         t = t.replace(apostrofo, "'")
-    t = t.replace("è", "e'")
+    t = t.replace("è", "e'").replace("é", "e'")
     return re.sub(r"\s+", " ", t)
 
 
@@ -71,10 +70,10 @@ def controlla_articolo(testo: str) -> list[Problema]:
             "Manca la frase \"Non è consulenza finanziaria\".",
         ))
 
-    if any(m in norm for m in MARCATORI_AFFILIAZIONE) and "affiliat" not in norm:
+    if any(m in norm for m in MARCATORI_AFFILIAZIONE) and "affiliat" not in norm and "affiliaz" not in norm:
         problemi.append(Problema(
             "AFFILIATO_NON_DICHIARATO",
-            "Ci sono link Amazon ma manca la dichiarazione di affiliazione.",
+            "Ci sono link di affiliazione ma manca la dichiarazione di affiliazione.",
         ))
 
     for frase in FRASI_VIETATE:
@@ -93,11 +92,19 @@ def controlla_articolo(testo: str) -> list[Problema]:
 
 
 def link_rotti(testo: str) -> list[str]:
-    """Restituisce i link con stato >= 400 o non raggiungibili (errore di rete)."""
+    """Restituisce i link con stato >= 400 o non raggiungibili (errore di rete).
+
+    Se HEAD risponde 403, 405 o 503 (molti siti non lo gestiscono) si riprova con GET.
+    """
+    import requests  # import locale: i controlli offline non richiedono requests
+
     rotti = []
     for url in dict.fromkeys(u.rstrip(".,;:") for u in RE_URL.findall(testo)):
         try:
-            rotto = requests.head(url, timeout=TIMEOUT_LINK, allow_redirects=True).status_code >= 400
+            stato = requests.head(url, timeout=TIMEOUT_LINK, allow_redirects=True).status_code
+            if stato in STATI_RIPROVA_CON_GET:
+                stato = requests.get(url, timeout=TIMEOUT_LINK, allow_redirects=True).status_code
+            rotto = stato >= 400
         except requests.RequestException:
             rotto = True
         if rotto:
@@ -111,7 +118,11 @@ def main(argv: list[str]) -> int:
     if len(args) != 1 or not Path(args[0]).is_file():
         print(USO, file=sys.stderr)
         return 2
-    testo = Path(args[0]).read_text(encoding="utf-8")
+    try:
+        testo = Path(args[0]).read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        print("Errore: il file non è codificato in UTF-8.", file=sys.stderr)
+        return 2
     problemi = controlla_articolo(testo)
     if controlla_link:
         problemi += [Problema("LINK_ROTTO", f"Link rotto o irraggiungibile: {u}") for u in link_rotti(testo)]
