@@ -8,3 +8,6 @@ Stati:
 
 | argomento | stato |
 |-----------|-------|
+| Cos'è un PAC e come funziona (con un esempio di calcolo) | in-corso |
+| Imposta di bollo sul conto titoli: quanto si paga e quando (fonti ufficiali non raggiungibili il 2026-11-09, nessun dato verificato) | bloccato |
+| Cos'è l'inflazione e perché erode il potere d'acquisto dei risparmi | in-corso |
