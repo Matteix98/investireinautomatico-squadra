@@ -262,3 +262,25 @@ def test_controlli_offline_funzionano_senza_requests():
     )
     r = subprocess.run([sys.executable, "-c", codice], capture_output=True, text=True, cwd=RADICE)
     assert r.returncode == 0, r.stderr
+
+
+# --- conteggio parole: esclude front-matter e URL ---
+
+def _conta_poche(testo):
+    return [p for p in controlla_articolo(testo) if p.codice == "PAROLE_POCHE"]
+
+
+def test_conteggio_esclude_il_front_matter():
+    fm = "---\ntitolo: T\nmeta_description: " + "descrizione " * 100 + "\nfonti:\n  - https://a.it\n---\n"
+    corpo = "parola " * 880 + " Non è consulenza finanziaria."
+    assert _conta_poche(fm + corpo)  # 880 parole di corpo: poche, anche se con l'intestazione sarebbero > 900
+    assert not _conta_poche(fm + "parola " * 950 + " Non è consulenza finanziaria.")
+
+
+def test_conteggio_esclude_gli_url():
+    url = " ".join(f"https://esempio.it/p{i}" for i in range(100))
+    assert _conta_poche("parola " * 850 + url + " Non è consulenza finanziaria.")
+
+
+def test_conteggio_senza_front_matter_resta_uguale():
+    assert not _conta_poche(BASE)

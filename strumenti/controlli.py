@@ -6,6 +6,10 @@ Uso da riga di comando:
 Stampa un elenco JSON di problemi {codice, messaggio}.
 Codice di uscita: 0 nessun problema, 1 almeno un problema, 2 uso errato o file non UTF-8.
 Con --link controlla anche i link (richiede la rete) e segnala LINK_ROTTO.
+
+Conteggio parole: si contano solo le parole del corpo. Sono esclusi il front-matter
+iniziale (blocco tra due righe `---` all'inizio del file: titolo, meta description, fonti)
+e tutti gli URL.
 """
 import json
 import re
@@ -34,6 +38,7 @@ RE_TELEFONO = re.compile(
     r"(?<![\w+])(?:(?:\+|00)39[\s.-]?)?(?:3\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}|0\d{1,3}[\s.-]?\d{5,8})(?!\d)"
 )
 RE_URL = re.compile(r"https?://[^\s)\]>\"']+")
+RE_FRONT_MATTER = re.compile(r"\A---[ \t]*\n.*?\n---[ \t]*(?:\n|\Z)", re.S)
 
 USO = "Uso: python strumenti/controlli.py <file.md> [--link]"
 
@@ -53,11 +58,16 @@ def _normalizza(testo: str) -> str:
     return re.sub(r"\s+", " ", t)
 
 
+def corpo_articolo(testo: str) -> str:
+    """Testo senza front-matter iniziale e senza URL: e' la base del conteggio parole."""
+    return RE_URL.sub(" ", RE_FRONT_MATTER.sub("", testo, count=1))
+
+
 def controlla_articolo(testo: str) -> list[Problema]:
     problemi = []
     norm = _normalizza(testo)
 
-    parole = len(testo.split())
+    parole = len(corpo_articolo(testo).split())
     if parole < MIN_PAROLE:
         problemi.append(Problema(
             "PAROLE_POCHE",

@@ -305,3 +305,64 @@ def test_categoria_non_valida(categoria, mock_post, env_wp):
     with pytest.raises(ValueError):
         salva_bozza("T", "<p>x</p>", categoria)
     assert mock_post.calls == 0
+
+
+# --- Markdown -> HTML e riga di comando ---
+
+import subprocess
+import sys
+from pathlib import Path
+
+from strumenti.wp_bozza import main, markdown_in_html
+
+BOZZA = "---\ntitolo: T\nfonti:\n  - https://fonte.it\n---\n# Titolo\n\nUn **testo** di prova.\n\n## Sezione\n\n- uno\n- due\n"
+
+
+def test_markdown_in_html_toglie_front_matter_e_converte():
+    html = markdown_in_html(BOZZA)
+    assert "fonte.it" not in html and "titolo: T" not in html
+    assert "<strong>testo</strong>" in html and "<h2>Sezione</h2>" in html and "<li>uno</li>" in html
+
+
+def test_cli_salva_invia_html_come_bozza(mock_post, env_wp, tmp_path, capsys):
+    f = tmp_path / "b.md"
+    f.write_text(BOZZA, encoding="utf-8")
+    assert main(["salva", "--titolo", "Il titolo", "--file", str(f), "--categoria", "3"]) == 0
+    assert mock_post.last_json["status"] == "draft"
+    assert "<strong>testo</strong>" in mock_post.last_json["content"]
+    assert "42" in capsys.readouterr().out
+
+
+def test_cli_salva_file_mancante(mock_post, env_wp, capsys):
+    assert main(["salva", "--titolo", "T", "--file", "non-esiste.md", "--categoria", "3"]) != 0
+    assert mock_post.calls == 0
+    assert capsys.readouterr().err
+
+
+def test_cli_programma_senza_approvo_rifiuta_in_italiano(mock_post, env_wp, capsys):
+    assert main(["programma", "--id", "5", "--data", futura()]) != 0
+    assert mock_post.calls == 0
+    assert "approv" in capsys.readouterr().err.lower()
+
+
+def test_cli_programma_con_approvo(mock_post, env_wp):
+    assert main(["programma", "--id", "5", "--data", futura(), "--approvo"]) == 0
+    assert mock_post.last_json["status"] == "future"
+    assert mock_post.last_url.endswith("/posts/5")
+
+
+def test_cli_dry_run_nessuna_richiesta(mock_post, env_wp, monkeypatch, tmp_path, capsys):
+    monkeypatch.setenv("DRY_RUN", "1")
+    f = tmp_path / "b.md"
+    f.write_text(BOZZA, encoding="utf-8")
+    assert main(["salva", "--titolo", "T", "--file", str(f), "--categoria", "3"]) == 0
+    assert main(["programma", "--id", "5", "--data", futura(), "--approvo"]) == 0
+    assert mock_post.calls == 0
+
+
+def test_cli_come_modulo_senza_approvo_non_parte_nessuna_richiesta():
+    radice = Path(__file__).resolve().parent.parent
+    r = subprocess.run([sys.executable, "strumenti/wp_bozza.py", "programma", "--id", "1",
+                        "--data", futura()], cwd=radice, capture_output=True, text=True,
+                       env={"PATH": "/usr/bin:/bin", "PYTHONPATH": str(radice)})
+    assert r.returncode != 0 and "approv" in r.stderr.lower()

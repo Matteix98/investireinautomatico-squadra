@@ -10,8 +10,12 @@ nell'orchestratore, che deve passare True solo dopo un'approvazione esplicita.
 Come ulteriore difesa, `programma` richiede una data con offset esplicito, lontana almeno
 10 minuti nel futuro, e controlla che WordPress risponda con stato "future" (mai "publish").
 """
+import argparse
 import os
+import re
+import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
@@ -142,3 +146,62 @@ def programma(post_id: int, data_iso: str, approvato: bool) -> None:
         "future",
     )
     return None
+
+
+RE_FRONT_MATTER = re.compile(r"\A---[ \t]*\n.*?\n---[ \t]*(?:\n|\Z)", re.S)
+
+
+def markdown_in_html(testo: str) -> str:
+    """Converte la bozza Markdown in HTML. Toglie il front-matter (titolo, meta, elenco fonti)."""
+    import markdown  # import locale: serve solo alla conversione
+
+    corpo = RE_FRONT_MATTER.sub("", testo, count=1)
+    return markdown.markdown(corpo)
+
+
+def _parser():
+    parser = argparse.ArgumentParser(
+        prog="wp_bozza.py",
+        description="Salva bozze su WordPress e le programma. Non pubblica mai direttamente.",
+    )
+    sub = parser.add_subparsers(dest="comando", required=True)
+    s = sub.add_parser("salva", help="salva una bozza (stato draft)")
+    s.add_argument("--titolo", required=True)
+    s.add_argument("--file", required=True, help="bozza Markdown, es. bozze/<slug>.md")
+    s.add_argument("--categoria", required=True, type=int)
+    g = sub.add_parser("programma", help="programma una bozza gia' salvata")
+    g.add_argument("--id", required=True, type=int)
+    g.add_argument("--data", required=True, help="data ISO con offset, es. 2026-11-17T07:00:00+01:00")
+    g.add_argument("--approvo", action="store_true",
+                   help="solo dopo il si' esplicito di Matteo")
+    return parser
+
+
+def main(argv=None) -> int:
+    args = _parser().parse_args(argv)
+    try:
+        if args.comando == "salva":
+            percorso = Path(args.file)
+            if not percorso.is_file():
+                raise ValueError(f"File non trovato: {args.file}")
+            try:
+                testo = percorso.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                raise ValueError("Il file non e' codificato in UTF-8") from None
+            post_id = salva_bozza(args.titolo, markdown_in_html(testo), args.categoria)
+            print(post_id)
+        else:
+            programma(args.id, args.data, args.approvo)
+            print("Programmazione eseguita (o simulata con DRY_RUN=1).")
+    except PermissionError:
+        print("Programmazione non approvata: aggiungere --approvo solo dopo il si' esplicito "
+              "di Matteo. Nessuna richiesta inviata.", file=sys.stderr)
+        return 1
+    except (ValueError, RuntimeError) as errore:
+        print(f"Errore: {errore}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
