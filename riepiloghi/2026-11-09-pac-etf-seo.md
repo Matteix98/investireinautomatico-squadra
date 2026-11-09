@@ -29,4 +29,4 @@
 - Il nome del file contiene "etf" ma l'articolo parla solo di PAC: non l'ho rinominato, come da regola.
 - Il 15436,32 euro non l'ho ricalcolato: resta quello verificato. (Da controllo a mente, la formula standard a fine mese con tasso mensile equivalente al 5% annuo dà un valore vicino, ma dipende da come si converte il tasso: lo segnalo solo per il verificatore-fonti.)
 - Non ho eseguito strumenti/controlli.py (non avevo un terminale): conviene lanciarlo prima della pubblicazione. Parole stimate: circa 1.050, sopra le 900 richieste, ma da confermare con il controllo.
-- Manca ancora l'immagine (serve almeno 1). Nessuna pubblicazione: serve il via libera di Matteo.
+- Aggiornamento 2026-11-09: l'immagine ora c'e' (copertina Pexels, vedi -foto.md; l'alt nella bozza sostituisce quello proposto sopra). Nessuna pubblicazione: serve il via libera di Matteo.

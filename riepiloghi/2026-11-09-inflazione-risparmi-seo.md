@@ -40,3 +40,5 @@ Bozza: bozze/2026-11-09-inflazione-risparmi.md (modificata sul posto)
 - Dati ISTAT di ottobre 2026 (NIC +5,4% annuo, IPCA +5,6% annuo, entrambi da +4,2%): salto molto marcato rispetto al mese precedente. Non li ho cambiati, ma vale la pena un ultimo confronto con il PDF ufficiale prima della pubblicazione, anche perché sono dati provvisori.
 - Link interni: da verificare quali articoli esistono davvero sul sito.
 - Nessuna pubblicazione fatta: la bozza attende il via libera di Matteo.
+
+Aggiornamento 2026-11-09: l'immagine ora c'e' (copertina Pexels, banco di mercato, vedi -foto.md); l'alt nella bozza sostituisce quello proposto sopra.

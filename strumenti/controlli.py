@@ -21,6 +21,9 @@ from pathlib import Path
 MIN_PAROLE = 900
 TIMEOUT_LINK = 10
 STATI_RIPROVA_CON_GET = (403, 405, 503)
+# Siti di foto che rispondono 403 ai programmi automatici anche se la pagina esiste:
+# per questi un 403 non conta come link rotto (la pagina si controlla a mano).
+DOMINI_BLOCCANO_BOT = ("pexels.com",)
 
 FRASI_VIETATE = [
     "rendimento garantito",
@@ -126,6 +129,8 @@ def link_rotti(testo: str) -> list[str]:
             if stato in STATI_RIPROVA_CON_GET:
                 stato = requests.get(url, timeout=TIMEOUT_LINK, allow_redirects=True).status_code
             rotto = stato >= 400
+            if stato == 403 and any(d in url.split("/")[2] for d in DOMINI_BLOCCANO_BOT):
+                rotto = False
         except requests.RequestException:
             rotto = True
         if rotto:

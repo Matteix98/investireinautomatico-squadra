@@ -7,9 +7,18 @@ fonti:
   - https://www.ecb.europa.eu/mopo/strategy/strategy-review/ecb.strategyreview202506_strategy_statement.it.html
   - https://www.istat.it/comunicato-stampa/prezzi-al-consumo-dati-provvisori-ottobre-2026/
   - https://www.istat.it/wp-content/uploads/2026/10/CS_Prezzi-al-consumo_Prov_Ottobre2026.pdf
+immagine:
+  pagina: https://www.pexels.com/photo/vegetables-fruits-and-mushrooms-in-a-market-stall-19539529/
+  file: https://images.pexels.com/photos/19539529/pexels-photo-19539529.jpeg?auto=compress&cs=tinysrgb&w=1200
+  autore: Zeynep M.
+  licenza: Pexels License (uso gratuito, anche commerciale)
+  alt: "Banco di mercato all'aperto con mele, patate, arance, fragole e funghi esposti in cesti di legno"
 ---
 
 # Cos'è l'inflazione e perché erode il potere d'acquisto dei risparmi
+
+![Banco di mercato all'aperto con mele, patate, arance, fragole e funghi esposti in cesti di legno](https://images.pexels.com/photos/19539529/pexels-photo-19539529.jpeg?auto=compress&cs=tinysrgb&w=1200)
+*Foto di Zeynep M. su [Pexels](https://www.pexels.com/photo/vegetables-fruits-and-mushrooms-in-a-market-stall-19539529/)*
 
 L'inflazione è l'aumento generalizzato dei prezzi di beni e servizi. In pratica, con la stessa somma di euro compri meno cose di prima. Per questo si dice che erode il potere d'acquisto dei risparmi: il numero sul conto resta uguale, ma quello che ci puoi fare diminuisce.
 

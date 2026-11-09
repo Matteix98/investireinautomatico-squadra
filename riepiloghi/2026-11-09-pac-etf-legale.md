@@ -1,49 +1,45 @@
-# Revisione legale: pac-etf (2026-11-09-pac-etf)
+# Esito controllo legale: 2026-11-09-pac-etf
 
-- Bozza esaminata: /home/claude/investireinautomatico-squadra/bozze/2026-11-09-pac-etf.md
-- Impronta sha256 (fornita dall'orchestratore, non calcolata da me): 6fe862d1e09eb627051b23b8a40986ab9b91f4cd4737164399ee6961df081110
-- controlli.py: [] (nessuna segnalazione)
-- Fonte confrontata: Banca d'Italia, "PIC e PAC. Parliamo di investimenti", L'economia per tutti, 12/09/2022. Il confronto è fatto su una sintesi della pagina restituita dallo strumento di lettura, non sul testo letterale: le parole esatte indicate nelle note vanno riverificate a mano.
+- Bozza esaminata: bozze/2026-11-09-pac-etf.md
+- sha256 ricevuto dal comando (riportato, non ricalcolato da me: non avevo strumenti per calcolarlo): 729ffb40606adc28157c875b755aa798f567dcd6ca6184b6f06504fbf418fc5d
+- Tipo di controllo: ripetizione dopo l'aggiunta della sola copertina (testo dichiarato identico alla versione già verificata)
 
 ## Esito: OK
 
-Nessun problema di conformità. Restano 3 note di fedeltà alla fonte, di gravità bassa, non bloccanti.
+Nessun problema bloccante. Un solo punto da far confermare al comando (sha256, vedi sotto).
 
-## Avvisi obbligatori (frasi di avvisi-standard.md)
+## Avvisi obbligatori (avvisi-standard.md)
 
-| Avviso | Presente | Riga |
+| Avviso | Presente | Righe |
 |---|---|---|
-| Non è consulenza finanziaria (solo scopo informativo, nessuna raccomandazione personalizzata) | Sì, identico | 125 |
-| Rischio di perdita del capitale e rendimenti passati | Sì, identico | 126 |
-| Affiliazione (Amazon Associates / broker) | Non applicabile: nessun link né prodotto affiliato | - |
-| Uso dell'IA, testi controllati dall'autore | Sì, identico | 127 |
+| Non è consulenza finanziaria / scopo informativo | Sì, testo identico allo standard | 134 |
+| Rischio di perdita del capitale / rendimenti passati | Sì, testo identico allo standard | 135 |
+| Disclosure di affiliazione (+ Amazon Associates) | Non richiesta: nessun link di affiliazione nella bozza (gli unici link sono Banca d'Italia e Pexels) | n/a |
+| Uso dell'IA, controllato dall'autore | Sì, testo identico allo standard | 136 |
 
-Nel testo ci sono anche richiami a non intendere l'articolo come consiglio (righe 12, 87) e a non leggere l'esempio come promessa (righe 40, 49, 65).
+Rafforzano gli avvisi: riga 21 ("non è un consiglio"), righe 58, 74, 120 (il 5% è un'ipotesi, non una previsione), riga 45 (nessuna promessa di guadagno), riga 112 (rimando agli avvisi).
 
-## Controlli sulle parti modificate
+## Checklist
 
-1. Tre vantaggi (righe 28-36). Nell'ordine della fonte: rischio di investire tutto nel momento sbagliato, poi i due psicologici (reazioni emotive, risparmio che "costringe"). Fedeli alla fonte. Non sono una promessa di rendimento: il testo dice che riguardano il modo di investire e non il guadagno (28), che il rischio "si riduce, non sparisce" (30) e che "nessuno di questi vantaggi è una promessa di guadagno" (36).
-2. Precisazione "nostra, non della fonte" (30). Dichiarata in modo corretto.
-3. "Un euro" per versamento e 50 euro al mese per un anno (75). Corrispondono alla fonte.
-4. Soldi fermi sul conto (81). Corretto: è un costo per chi ha già risparmi e li investe a rate, con soldi che non rendono o rendono pochissimo.
-5. Commissioni di gestione (79). Corretto: la fonte dice che i fondi le hanno sempre, nel PIC come nel PAC. Tolto "a volte elevate", nessun problema.
-6. Commissioni di ingresso (77). Corretto, con condizionale ("potrebbero") e senza le percentuali della fonte (2% contro 1,5%): nessuna cifra inventata.
-7. Commissioni lineari (87). Non è un consiglio personalizzato: è un'indicazione generale attribuita alla Banca d'Italia, riferita a chi "non è sicuro" di sostenere le rate, e la frase seguente precisa che non è un consiglio su cosa scegliere. Nessun prodotto o emittente nominato.
-8. Rischio e rendimento (93-103). Coerente con la fonte: dipendono dagli strumenti sottostanti, non dalla modalità a rate.
-9. Privacy: nessun dato personale dell'autore o di terzi, nessun dettaglio sul portafoglio.
-10. Copyright: parafrasi, nessuna frase copiata; fonte dichiarata nel frontmatter e nel testo (riga 18). "Costringe" è una citazione brevissima, accettabile.
-11. Immagini: la bozza non ne contiene. La regola di progetto richiede almeno 1 immagine reale e gratuita (`ricercatore-immagini`), con licenza compatibile.
+- Consulenza: nessun "compra/vendi" né raccomandazione personalizzata. Riga 96 riporta un'indicazione della Banca d'Italia ed è esplicitamente non un consiglio. OK.
+- Promesse di rendimento: nessuna. L'esempio da 15436,32 euro è dichiarato ipotetico e si ricorda il caso a rendimento zero. OK.
+- Dati personali: nessuno. OK.
+- Citazioni: la fonte (Banca d'Italia, "Economia per tutti") è citata nel front matter e nel testo; il testo è parafrasato, nessuna frase copiata evidente. OK. Non ho rifatto il confronto parola per parola, che era già stato fatto sulla versione verificata (testo identico).
+- Cifre del calcolo (12000 e 15436,32): fuori dal mio ambito (verificatore-fonti); non modificate.
 
-## Note di fedeltà alla fonte (bassa gravità, non bloccanti)
+## Immagine di copertina
 
-1. Riga 75, "di solito di importo relativamente trascurabile". Nella sintesi che ho letto non trovo questa formulazione: la fonte porta l'esempio di 1 euro a rata e dice che pesa di più su versamenti molto bassi. Proposta: riverificare la parola esatta sulla pagina e allinearla (se non c'è, "di importo contenuto" o togliere l'aggettivo).
-2. Riga 83, "possono arrivare a incidere in modo anche molto elevato". La sintesi dice solo che i costi iniziali pesano su un investimento più basso del previsto. Proposta: riverificare sulla pagina; se manca, eliminare "in modo anche molto elevato".
-3. Riga 30, la spiegazione "il prezzo a cui si è comprato è una media di tutti gli acquisti" è un'aggiunta non marcata come nostra, mentre solo l'ultima precisazione lo è. Proposta: marcare anche questa frase come "nostra" o riverificare se la fonte la contiene. Nessun problema legale.
+- Foto reale Pexels, non risulta etichettata IA. Verificato con WebFetch: autore Towfiqu barbhuiya, "License: Free", metadati fotocamera Fujifilm X-T2, 2017. OK.
+- Licenza: Pexels License (uso gratuito, anche commerciale), indicata nel front matter (riga 10). OK.
+- Credito presente sotto il titolo con link alla pagina Pexels (riga 17). OK.
+- Alt text in italiano, descrittivo e coerente con la foto "piantina che germoglia da monete" (righe 11 e 16). OK.
+- Persone: nessuna nella foto (le miniature "More like this" con mani sono foto diverse). OK.
+- Tema "pianta che cresce dalle monete": è una metafora generica di crescita del denaro e potrebbe suggerire un guadagno. È attenuata dal testo (righe 45, 58, 74, 120) e dagli avvisi in chiusura. Nessuna promessa esplicita, quindi non è un problema di conformità. Suggerimento facoltativo: non aggiungere didascalie o testo social che leghino la foto a "crescita" del capitale.
+- LINK_ROTTO di controlli.py sui link pexels.com: falso positivo (Pexels risponde 403 agli script). Pagina esistente verificata a mano, sia dal comando sia da me.
 
-## Per il verificatore-fonti (fuori dal mio compito)
+## Problemi
 
-Le cifre dell'esempio (12000 euro, 15436,32 euro) non sono state modificate né verificate da me. Un controllo a mente le indica plausibili per 100 euro al mese per 10 anni al 5% con tasso mensile composto equivalente.
+1. Nota (non bloccante): l'unica nota è sull'sha256. Non potendolo ricalcolare, ho riportato quello ricevuto. Il comando deve confermare che corrisponda al file letto (`sha256sum`).
+2. Nota (non bloccante): il front matter "fonti" elenca solo la pagina Banca d'Italia. Il credito Pexels è nel blocco "immagine". Nessuna correzione necessaria.
 
-## Dubbi di legge
-
-Nessuno. Non serve un professionista.
+Nessuna correzione richiesta al testo. Nessuna modifica fatta alla bozza.
