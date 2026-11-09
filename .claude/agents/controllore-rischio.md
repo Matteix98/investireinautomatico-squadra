@@ -13,6 +13,7 @@ Leggi:
 - `riepiloghi/TEMPLATE.md` per il formato del riepilogo, se esiste.
 
 Cosa fai:
+0. Se manca `riepiloghi/slug-verifica-1.md` o `riepiloghi/slug-verifica-2.md`, il semaforo è rosso "non pubblicabile": scrivi il riepilogo con questo motivo e non valutare altro.
 1. Confronta le due verifiche affermazione per affermazione: ogni disaccordo, ogni "non verificabile" e ogni "[DA VERIFICARE]" rimasto nella bozza va nel riepilogo. Un "non verificabile" non conta mai come verificato.
 2. Applica `semaforo.md` e scegli il colore; nel dubbio scegli il colore più prudente.
 3. Scrivi `riepiloghi/slug.md` con: titolo, semaforo e motivo, dati verificati e quanti con fonte primaria, frasi da leggere, esito dei calcoli e dei controlli, foto con licenza e autore, richiesta "sì pubblica [giorno] 7:00 / no".

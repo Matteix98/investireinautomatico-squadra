@@ -66,3 +66,54 @@ def test_controllore_rischio():
     assert meta["tools"] == "Read, Write"
     for parola in ["semaforo.md", "controlli.py", "calcoli.py", "riepiloghi/"]:
         assert parola in t
+
+
+def tools_di(nome):
+    meta = leggi_frontmatter(AGENTI / f"{nome}.md")
+    return {t.strip() for t in meta["tools"].split(",")}
+
+
+def test_verificatori_non_modificano_la_bozza():
+    assert "Edit" not in tools_di("verificatore-fonti")
+    assert "Edit" not in tools_di("secondo-verificatore")
+    assert "Write" in tools_di("secondo-verificatore")
+
+
+def test_indipendenza_dei_verificatori():
+    v2 = leggi("secondo-verificatore")
+    assert "Non leggere `riepiloghi/slug-verifica-1.md`" in v2
+    assert "in parallelo" not in v2
+    assert "non vede il giudizio del primo" in v2
+    v1 = leggi("verificatore-fonti")
+    assert "verifica-2" not in v1
+    assert "Correggi nella bozza" not in v1
+
+
+def test_nessun_agente_con_tool_mcp_o_wordpress():
+    for nome in NOMI:
+        for t in tools_di(nome):
+            assert not t.startswith("mcp__"), (nome, t)
+            assert "wordpress" not in t.lower() and "wp_bozza" not in t.lower(), (nome, t)
+
+
+def test_redattore_ha_solo_read_e_write():
+    assert tools_di("redattore") == {"Read", "Write"}
+
+
+def test_redattore_toglie_i_dati_fiscali_fuori_scheda():
+    t = leggi("redattore")
+    assert "aliquote, norme, scadenze" in t and "si TOGLIE" in t
+    assert "stesso slug" in t
+
+
+def test_ricercatore_slug_e_date():
+    t = leggi("ricercatore-fonti")
+    assert "stesso slug" in t
+    assert "data della fonte e la data odierna" in t
+    assert "aggiornata ad oggi" not in t
+
+
+def test_controllore_rosso_se_manca_una_verifica():
+    t = leggi("controllore-rischio")
+    assert "Se manca `riepiloghi/slug-verifica-1.md` o `riepiloghi/slug-verifica-2.md`" in t
+    assert "rosso" in t and "non pubblicabile" in t
