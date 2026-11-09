@@ -81,7 +81,7 @@ def test_verificatori_non_modificano_la_bozza():
 
 def test_indipendenza_dei_verificatori():
     v2 = leggi("secondo-verificatore")
-    assert "Non leggere `riepiloghi/slug-verifica-1.md`" in v2
+    assert "Non leggere `riepiloghi/<slug>-verifica-1.md`" in v2
     assert "in parallelo" not in v2
     assert "non vede il giudizio del primo" in v2
     v1 = leggi("verificatore-fonti")
@@ -115,5 +115,5 @@ def test_ricercatore_slug_e_date():
 
 def test_controllore_rosso_se_manca_una_verifica():
     t = leggi("controllore-rischio")
-    assert "Se manca `riepiloghi/slug-verifica-1.md` o `riepiloghi/slug-verifica-2.md`" in t
+    assert "Se manca `riepiloghi/<slug>-verifica-1.md` o `riepiloghi/<slug>-verifica-2.md`" in t
     assert "rosso" in t and "non pubblicabile" in t

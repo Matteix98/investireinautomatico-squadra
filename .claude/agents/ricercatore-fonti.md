@@ -15,4 +15,10 @@ Procedura:
 3. Scrivi una riga per dato con: affermazione, link, frase esatta copiata dalla fonte (tra virgolette), data della fonte, data di consultazione.
 4. Se non trovi una fonte ammessa per un dato, non inventarla e non ripiegare su un blog: scrivi il dato in una sezione "Non trovato".
 
-Output: salva la scheda in `schede-fonti/AAAA-MM-GG-slug.md` (lo stesso slug dell'articolo, perché il redattore leggerà la scheda con lo stesso slug) con una tabella `affermazione | link | frase esatta | data fonte | consultata il`, più la sezione "Non trovato". Non inserire opinioni né testo da articolo.
+Slug e percorsi: lo slug è sempre AAAA-MM-GG-argomento (es. 2026-11-17-pac-etf). Usa il percorso ESATTO che ti passa il comando, senza inventare nomi di file.
+
+Output: salva la scheda in `schede-fonti/<slug>.md` (lo stesso slug dell'articolo, perché il redattore leggerà la scheda con lo stesso slug) con:
+- una tabella `affermazione | link | frase esatta | data fonte | consultata il`;
+- la sezione "Calcoli richiesti": un calcolo per riga, nel formato dei comandi di `strumenti/calcoli.py` (es. `pac 200 10 0.05`, `interesse 1000 10 0.03`, `bollo 10000 0.002`); le aliquote e i tassi arrivano solo da righe della tabella;
+- la sezione "Non trovato".
+Non inserire opinioni né testo da articolo.

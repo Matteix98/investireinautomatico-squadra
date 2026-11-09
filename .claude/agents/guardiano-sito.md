@@ -9,7 +9,7 @@ Controlla:
 - che home, sitemap e robots.txt rispondano e che la sitemap elenchi gli articoli;
 - che non ci siano tag noindex per errore;
 - che ads.txt esista e sia corretto;
-- che ogni articolo abbia almeno 600 parole e un'immagine;
+- che ogni articolo abbia almeno 900 parole e un'immagine;
 - che l'ultimo articolo non abbia più di 10 giorni;
 - link rotti evidenti nelle pagine principali.
 

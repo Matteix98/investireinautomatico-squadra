@@ -1,9 +1,12 @@
 # Riepilogo: [titolo dell'articolo]
 
-Slug: [slug]
+Slug: [slug, AAAA-MM-GG-argomento]
+Bozza: bozze/[slug].md
+ID WordPress: [nessuno finché la bozza non è salvata su WordPress]
+Data proposta (Europe/Rome): [AAAA-MM-GG HH:MM]
 
 ## Titolo
-[titolo proposto per WordPress]
+[titolo proposto per WordPress, titolo SEO e slug di WordPress da `riepiloghi/<slug>-seo.md`]
 
 ## Semaforo
 [Verde / Giallo / Rosso] - [motivo in una riga, secondo `semaforo.md`]
@@ -17,9 +20,11 @@ Slug: [slug]
 
 ## Calcoli e controlli
 - `strumenti/calcoli.py`: [esito per ogni calcolo]
-- `strumenti/controlli.py`: [esito, nessun problema o elenco]
+- `strumenti/controlli.py --link`: [esito, nessun problema o elenco]
+- Revisore legale (`riepiloghi/<slug>-legale.md`): [OK / avvisi mancanti / da correggere]
 
 ## Foto
+Da `riepiloghi/<slug>-foto.md`. La foto la inserisce Matteo in wp-admin.
 - [descrizione] - licenza: [licenza] - autore: [autore] - [link]
 
 ## Richiesta
