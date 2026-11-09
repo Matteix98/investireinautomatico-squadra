@@ -284,3 +284,29 @@ def test_conteggio_esclude_gli_url():
 
 def test_conteggio_senza_front_matter_resta_uguale():
     assert not _conta_poche(BASE)
+
+
+# --- HTML pericoloso, CRLF e BOM ---
+
+@pytest.mark.parametrize("frammento", [
+    "<script>alert(1)</script>", "<SCRIPT src=x>", "< iframe src=x>", "<iframe src=x></iframe>",
+    '<a href="x" onclick="f()">x</a>', "<img src=x onerror=alert(1)>", "[x](javascript:alert(1))",
+    "JavaScript:alert(1)",
+])
+def test_html_pericoloso(frammento):
+    assert "HTML_PERICOLOSO" in codici(BASE + " " + frammento)
+
+
+def test_html_innocuo_non_segnalato():
+    assert "HTML_PERICOLOSO" not in codici(BASE + " Un testo con a < b e c > d, e la parola online = vero.")
+
+
+def test_conteggio_front_matter_crlf():
+    fm = "---\r\ntitolo: T\r\nmeta: " + "descrizione " * 100 + "\r\n---\r\n"
+    assert _conta_poche(fm + "parola " * 880 + " Non è consulenza finanziaria.")
+    assert not _conta_poche(fm + "parola " * 950 + " Non è consulenza finanziaria.")
+
+
+def test_conteggio_front_matter_con_bom():
+    fm = "﻿---\ntitolo: T\nmeta: " + "descrizione " * 100 + "\n---\n"
+    assert _conta_poche(fm + "parola " * 880 + " Non è consulenza finanziaria.")

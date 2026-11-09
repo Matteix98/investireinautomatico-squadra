@@ -366,3 +366,47 @@ def test_cli_come_modulo_senza_approvo_non_parte_nessuna_richiesta():
                         "--data", futura()], cwd=radice, capture_output=True, text=True,
                        env={"PATH": "/usr/bin:/bin", "PYTHONPATH": str(radice)})
     assert r.returncode != 0 and "approv" in r.stderr.lower()
+
+
+# --- sicurezza della conversione, H1, BOM, CRLF, tabelle ---
+
+def test_html_grezzo_viene_neutralizzato():
+    html = markdown_in_html("# T\n\nCiao <script>alert(1)</script> e <img src=x onerror=alert(1)> fine.\n")
+    assert "<script" not in html and "<img" not in html
+    assert "&lt;script&gt;" in html
+
+
+def test_link_con_schemi_pericolosi_restano_solo_testo():
+    md = ("# T\n\n[x](javascript:alert(1)) [y](JaVaScRiPt:alert(1)) [z](data:text/html;base64,AAA) "
+          "[w](vbscript:x) ![i](javascript:alert(1)) [ok](https://esempio.it) [m](mailto:a@b.it)\n")
+    html = markdown_in_html(md)
+    assert "javascript" not in html.lower() and "data:text" not in html and "vbscript" not in html
+    assert ">x<" not in html or "href" not in html.split(">x<")[0][-40:]
+    assert 'href="https://esempio.it"' in html and 'href="mailto:a@b.it"' in html
+    assert "x" in html and "y" in html
+
+
+def test_link_con_schema_offuscato_con_entita():
+    html = markdown_in_html("# T\n\n[x](&#106;avascript:alert(1))\n")
+    assert "avascript" not in html
+
+
+def test_blockquote_resta_valido():
+    assert "<blockquote>" in markdown_in_html("# T\n\n> citazione\n")
+
+
+def test_primo_h1_viene_tolto_dal_corpo():
+    html = markdown_in_html("---\ntitolo: T\n---\n# Il titolo\n\nTesto.\n\n## Sezione\n")
+    assert "Il titolo" not in html and "<h1>" not in html
+    assert "<h2>Sezione</h2>" in html and "Testo." in html
+
+
+def test_front_matter_crlf_e_bom():
+    md = "﻿---\r\ntitolo: T\r\nfonti:\r\n  - https://fonte.it\r\n---\r\n# T\r\n\r\nCorpo.\r\n"
+    html = markdown_in_html(md)
+    assert "fonte.it" not in html and "titolo" not in html and "Corpo." in html
+
+
+def test_tabelle_markdown():
+    html = markdown_in_html("# T\n\n| a | b |\n|---|---|\n| 1 | 2 |\n")
+    assert "<table>" in html

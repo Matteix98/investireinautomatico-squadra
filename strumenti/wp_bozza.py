@@ -11,6 +11,7 @@ Come ulteriore difesa, `programma` richiede una data con offset esplicito, lonta
 10 minuti nel futuro, e controlla che WordPress risponda con stato "future" (mai "publish").
 """
 import argparse
+import html as html_lib
 import os
 import re
 import sys
@@ -148,15 +149,45 @@ def programma(post_id: int, data_iso: str, approvato: bool) -> None:
     return None
 
 
-RE_FRONT_MATTER = re.compile(r"\A---[ \t]*\n.*?\n---[ \t]*(?:\n|\Z)", re.S)
+RE_FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n.*?\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
+RE_H1 = re.compile(r"^#[ \t]+.*(?:\r?\n|\Z)", re.M)
+RE_LINK = re.compile(r'<a href="([^"]*)"[^>]*>(.*?)</a>', re.S)
+RE_IMG = re.compile(r'<img\b[^>]*?\bsrc="([^"]*)"[^>]*>', re.S)
+SCHEMI_AMMESSI = ("http", "https", "mailto")
+
+
+def _schema_ammesso(url: str) -> bool:
+    """False se l'indirizzo ha uno schema diverso da http, https, mailto (anche offuscato)."""
+    pulito = re.sub(r"[\x00-\x20]+", "", html_lib.unescape(url))
+    trovato = re.match(r"([A-Za-z][A-Za-z0-9+.-]*):", pulito)
+    return trovato is None or trovato.group(1).lower() in SCHEMI_AMMESSI
+
+
+def _escape_html_grezzo(testo: str) -> str:
+    """Rende inerte l'HTML grezzo: '<' e '>' diventano entita'. Resta valida la citazione '> '."""
+    righe = []
+    for riga in testo.split("\n"):
+        prefisso = re.match(r"(?:[ ]{0,3}>[ ]?)*", riga).group(0)
+        resto = riga[len(prefisso):].replace("<", "&lt;").replace(">", "&gt;")
+        righe.append(prefisso + resto)
+    return "\n".join(righe)
 
 
 def markdown_in_html(testo: str) -> str:
-    """Converte la bozza Markdown in HTML. Toglie il front-matter (titolo, meta, elenco fonti)."""
+    """Converte la bozza Markdown in HTML sicuro.
+
+    Toglie BOM, front-matter (titolo, meta, elenco fonti) e il primo H1 (il titolo arriva da
+    --titolo), rende inerte l'HTML grezzo e toglie i link con schemi diversi da http/https/mailto
+    lasciando il testo.
+    """
     import markdown  # import locale: serve solo alla conversione
 
-    corpo = RE_FRONT_MATTER.sub("", testo, count=1)
-    return markdown.markdown(corpo)
+    corpo = RE_FRONT_MATTER.sub("", testo.lstrip("\ufeff"), count=1)
+    corpo = RE_H1.sub("", corpo, count=1)
+    corpo = _escape_html_grezzo(corpo.replace("\r\n", "\n"))
+    risultato = markdown.markdown(corpo, extensions=["tables"])
+    risultato = RE_IMG.sub(lambda m: m.group(0) if _schema_ammesso(m.group(1)) else "", risultato)
+    return RE_LINK.sub(lambda m: m.group(0) if _schema_ammesso(m.group(1)) else m.group(2), risultato)
 
 
 def _parser():

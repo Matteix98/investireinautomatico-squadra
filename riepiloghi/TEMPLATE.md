@@ -2,6 +2,7 @@
 
 Slug: [slug, AAAA-MM-GG-argomento]
 Bozza: bozze/[slug].md
+Impronta sha256 della bozza: [sha256 ricalcolata dal comando]
 ID WordPress: [nessuno finché la bozza non è salvata su WordPress]
 Data proposta (Europe/Rome): [AAAA-MM-GG HH:MM]
 

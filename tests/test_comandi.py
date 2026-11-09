@@ -365,3 +365,39 @@ def test_semaforo_esiti_sulla_bozza_finale_e_coerenza_con_controllore():
     for t in [leggi_file("semaforo.md"), agente("controllore-rischio")]:
         assert frase in t and "se la bozza è cambiata dopo, rosso" in t
         assert "sha256" in t
+
+
+def test_push_include_piano_ed_errori():
+    c = comando()
+    p11 = passi()[indice_passo("Commit")]
+    dopo = c.split("Dopo il sì di Matteo")[1]
+    for parte in ["piano-editoriale.md", "errori-ricorrenti.md"]:
+        assert parte in p11 and parte in dopo.split("commit e push")[1], parte
+
+
+def test_rosso_porta_a_bloccato_con_motivo():
+    c = comando()
+    assert '"bloccato"' in c and "motivo breve" in c
+    assert 'Con un no o il silenzio, rimetti l\'argomento a "libero"' in c
+    piano = leggi_file("piano-editoriale.md")
+    assert "bloccato" in piano and "libero" in piano and "in-corso" in piano and "usato" in piano
+    assert "| argomento | stato |" in piano
+
+
+def test_mai_salva_o_programma_con_rosso_e_sha256_prima_di_salva():
+    dopo = comando().split("Dopo il sì di Matteo")[1]
+    assert "semaforo Rosso" in dopo and "anche se" in dopo and "si rifà il ciclo" in dopo
+    i_sha = dopo.index("sha256")
+    assert i_sha < dopo.index("wp_bozza.py salva")
+    assert "approvat" in dopo
+
+
+def test_controllore_riceve_le_due_impronte():
+    p = passi()[indice_passo("controllore-rischio")]
+    assert "impronta del passo 6" in p and "ricalcolata" in p
+
+
+def test_editor_seo_description_dopo_i_verificatori():
+    d = leggi_frontmatter(AGENTI_DIR / "editor-seo.md")["description"]
+    assert "dopo la revisione legale" not in d
+    assert "dopo i verificatori" in d and "prima di controlli e legale" in d

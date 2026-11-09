@@ -38,7 +38,11 @@ RE_TELEFONO = re.compile(
     r"(?<![\w+])(?:(?:\+|00)39[\s.-]?)?(?:3\d{2}[\s.-]?\d{3}[\s.-]?\d{3,4}|0\d{1,3}[\s.-]?\d{5,8})(?!\d)"
 )
 RE_URL = re.compile(r"https?://[^\s)\]>\"']+")
-RE_FRONT_MATTER = re.compile(r"\A---[ \t]*\n.*?\n---[ \t]*(?:\n|\Z)", re.S)
+RE_FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n.*?\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
+# HTML o script che non devono mai finire in un articolo.
+RE_HTML_PERICOLOSO = re.compile(
+    r"<\s*(?:script|iframe)|<[^>]*\bon\w+\s*=|javascript\s*:", re.I
+)
 
 USO = "Uso: python strumenti/controlli.py <file.md> [--link]"
 
@@ -59,7 +63,8 @@ def _normalizza(testo: str) -> str:
 
 
 def corpo_articolo(testo: str) -> str:
-    """Testo senza front-matter iniziale e senza URL: e' la base del conteggio parole."""
+    """Testo senza BOM, front-matter iniziale (anche CRLF) e URL: e' la base del conteggio parole."""
+    testo = testo.lstrip("\ufeff")
     return RE_URL.sub(" ", RE_FRONT_MATTER.sub("", testo, count=1))
 
 
@@ -92,6 +97,12 @@ def controlla_articolo(testo: str) -> list[Problema]:
                 "PROMESSA_RENDIMENTO",
                 f"Frase vietata (promessa di rendimento): \"{frase}\".",
             ))
+
+    if RE_HTML_PERICOLOSO.search(testo):
+        problemi.append(Problema(
+            "HTML_PERICOLOSO",
+            "Nel testo ci sono tag o codice pericolosi (script, iframe, attributi on..., javascript:).",
+        ))
 
     if RE_EMAIL.search(testo):
         problemi.append(Problema("DATO_PERSONALE", "Nel testo c'è un indirizzo email."))
