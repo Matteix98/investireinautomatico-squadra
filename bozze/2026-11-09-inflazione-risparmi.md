@@ -23,7 +23,7 @@ La stessa pagina aggiunge una frase che aiuta a capire perché ci riguarda tutti
 
 ## Che cosa si intende per potere d'acquisto
 
-Una precisazione di onestà. Le pagine della Banca d'Italia che ho consultato non danno una definizione formale di "potere d'acquisto". Lo usano, ma non lo definiscono con una frase tutta sua. Quindi quella che segue è una spiegazione da principiante, non una citazione.
+Quella che segue è una spiegazione da principiante, in parole mie, non una citazione.
 
 Il modo più semplice per pensarci è questo: il potere d'acquisto dice quante cose riesci a comprare con una certa somma di denaro. Se i prezzi salgono e la somma resta uguale, con quella somma porti a casa meno cose.
 
