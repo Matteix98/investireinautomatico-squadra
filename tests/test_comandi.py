@@ -6,6 +6,10 @@ from tests.helpers import leggi_frontmatter
 RADICE = Path(__file__).resolve().parent.parent
 COMANDO = RADICE / ".claude" / "commands" / "ciclo-editoriale.md"
 
+AGENTI_CATENA = ["ricercatore-fonti", "redattore", "verificatore-fonti", "secondo-verificatore",
+                 "revisore-legale", "editor-seo", "ricercatore-immagini", "controllore-rischio"]
+AGENTI_TUTTI = [f.stem for f in (RADICE / ".claude" / "agents").glob("*.md")]
+
 CATENA = ["ricercatore-fonti", "redattore", "verificatore-fonti", "secondo-verificatore",
           "strumenti/calcoli.py", "strumenti/controlli.py", "revisore-legale", "editor-seo",
           "ricercatore-immagini", "controllore-rischio"]
@@ -62,14 +66,17 @@ def test_verificatori_indipendenti_nello_stesso_passo():
 
 def test_riferimenti_a_file_esistenti():
     t = comando()
-    for nome in re.findall(r"`(\.claude/agents/[\w.-]+\.md)`", t):
-        assert (RADICE / nome).is_file(), nome
-    for nome in ["ricercatore-fonti", "redattore", "verificatore-fonti", "secondo-verificatore",
-                 "revisore-legale", "editor-seo", "ricercatore-immagini", "controllore-rischio"]:
-        assert (RADICE / ".claude" / "agents" / f"{nome}.md").is_file()
+    citati = [n for n in AGENTI_TUTTI if f"`{n}`" in t]
+    assert set(citati) == set(AGENTI_CATENA)
+    for nome in citati:
+        assert (RADICE / ".claude" / "agents" / f"{nome}.md").is_file(), nome
+    # ogni nome in backtick che sembra un agente deve esistere
+    for nome in re.findall(r"`([a-z]+-[a-z-]+)`", t):
+        if nome not in ("sequential-thinking",) and "/" not in nome:
+            assert nome in AGENTI_TUTTI, nome
     for f in ["strumenti/calcoli.py", "strumenti/controlli.py", "semaforo.md",
-              "errori-ricorrenti.md", "registro-articoli.md", "riepiloghi/TEMPLATE.md"]:
-        assert f in t or f.startswith("registro") or f.startswith("errori")
+              "riepiloghi/TEMPLATE.md", "fonti-ammesse.md"]:
+        assert f in t, f
         assert (RADICE / f).is_file(), f
 
 
@@ -112,10 +119,100 @@ def test_template_riepilogo_ha_tutte_le_sezioni():
     assert re.search(r"sì pubblica \[giorno\] 7:00 / no", t)
 
 
-def test_registri_hanno_solo_le_colonne_previste():
-    r = (RADICE / "registro-articoli.md").read_text(encoding="utf-8")
-    assert "| slug | titolo | data pubblicazione | ultimo controllo fonti |" in r
-    righe_tabella = [x for x in r.splitlines() if x.startswith("|")]
-    assert len(righe_tabella) == 2  # intestazione e separatore, nessun dato
+def test_registri_hanno_intestazione_e_separatore():
+    r = (RADICE / "registro-articoli.md").read_text(encoding="utf-8").splitlines()
+    tab = [x for x in r if x.startswith("|")]
+    assert tab[0] == "| slug | titolo | data pubblicazione | ultimo controllo fonti |"
+    assert set(tab[1]) <= set("|- ")
     e = (RADICE / "errori-ricorrenti.md").read_text(encoding="utf-8")
     assert e.startswith("#")
+
+
+def sem():
+    return (RADICE / "semaforo.md").read_text(encoding="utf-8")
+
+
+def ctrl():
+    return (RADICE / ".claude" / "agents" / "controllore-rischio.md").read_text(encoding="utf-8")
+
+
+def leg():
+    return (RADICE / ".claude" / "agents" / "revisore-legale.md").read_text(encoding="utf-8")
+
+
+def test_semaforo_parte_dal_rosso_e_regole_di_prudenza():
+    s = sem()
+    assert "parte dal Rosso" in s and "più prudente" in s
+    assert "terzo controllo" not in s
+    assert "ENTRAMBI i verificatori" in s
+
+
+def test_semaforo_verifica_mancante_e_legale_mancante_sono_rossi():
+    s = sem()
+    for f in ["slug-verifica-1.md", "slug-verifica-2.md", "slug-legale.md"]:
+        riga = next(r for r in s.splitlines() if f in r)
+        assert "Rosso" in s and f in riga
+
+
+def test_semaforo_rosso_collegato_ai_due_giri():
+    s = sem()
+    riga = next(r for r in s.splitlines() if "due giri" in r)
+    assert "Rosso" in s and "nota breve" in s and riga
+
+
+def test_semaforo_distingue_dati_fiscali_e_non():
+    s = sem()
+    assert "[DA VERIFICARE]" in s and "dato fiscale" in s and "non fiscale" in s
+    assert "norma, aliquota, scadenza o cifra di calcolo" in s
+
+
+def test_semaforo_elenca_avvisi_obbligatori():
+    s = sem()
+    for a in ["non è consulenza finanziaria", "perdita del capitale", "affiliazione"]:
+        assert a in s
+
+
+def test_coerenza_semaforo_controllore():
+    c = ctrl()
+    for f in ["slug-verifica-1.md", "slug-verifica-2.md", "slug-legale.md"]:
+        assert f in c and f in sem()
+    assert "rosso" in c.lower()
+    assert "non presente nelle tabelle" in c and "non presente nelle tabelle" in sem()
+    assert "ogni cifra, norma e data" in c and "ogni cifra, norma e data" in sem()
+
+
+def test_revisore_legale_scrive_esito_e_non_modifica_i_fatti():
+    meta = leggi_frontmatter(RADICE / ".claude" / "agents" / "revisore-legale.md")
+    tools = {x.strip() for x in meta["tools"].split(",")}
+    assert "Write" in tools and "Edit" not in tools
+    t = leg()
+    assert "riepiloghi/slug-legale.md" in t
+    for e in ["OK", "avvisi mancanti", "da correggere"]:
+        assert e in t
+    assert "non modifichi cifre, aliquote, norme, date" in t
+
+
+def test_editor_seo_non_cambia_i_fatti():
+    t = (RADICE / ".claude" / "agents" / "editor-seo.md").read_text(encoding="utf-8")
+    assert "non modifichi cifre, aliquote, norme, date" in t
+
+
+def test_comando_legale_nel_ciclo_e_parallelo_verificatori():
+    t = comando()
+    p3 = passi()[indice_passo("verificatore-fonti")]
+    assert "in parallelo" in p3 and "invariata" in p3 and "stop" in p3 and "rosso" in p3.lower()
+    p5 = passi()[indice_passo("revisore-legale")]
+    assert "slug-legale.md" in p5
+    assert "ripeti dal passo 3" in t and "slug-legale" in t.split("Correzioni")[1]
+    p8 = passi()[indice_passo("controllore-rischio")]
+    assert "testo" in p8 and "output" in p8
+    assert "ogni cifra, norma e data" in p8
+
+
+def test_variante_rossa_senza_richiesta_di_sì():
+    p9 = passi()[-1]
+    assert "Rosso" in p9 and "senza" in p9 and "sì pubblica" in p9
+    tpl = (RADICE / "riepiloghi" / "TEMPLATE.md").read_text(encoding="utf-8")
+    assert "Variante Rosso" in tpl
+    dopo = tpl.split("Variante Rosso")[1]
+    assert "sì pubblica" not in dopo

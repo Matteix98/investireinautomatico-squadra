@@ -12,3 +12,4 @@ Cosa fai:
 - Suggerisci 2-3 link interni ad altri articoli del blog e le parole chiave principali, senza forzarle.
 - Prepara il testo alternativo (alt) per l'immagine.
 - Non modificare numeri, date o fonti: se qualcosa non torna, segnalalo.
+- Regola ferma: non modifichi cifre, aliquote, norme, date, nomi di prodotti o emittenti; se servono, li segnali nell'esito e non li tocchi.

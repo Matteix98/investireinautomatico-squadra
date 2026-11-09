@@ -24,3 +24,7 @@ Slug: [slug]
 
 ## Richiesta
 sì pubblica [giorno] 7:00 / no
+
+## Variante Rosso
+
+Se il semaforo è Rosso non c'è richiesta di approvazione: scrivi solo il motivo, i dati o gli avvisi da correggere e la nota breve per Matteo.
