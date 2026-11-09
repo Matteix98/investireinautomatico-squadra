@@ -216,3 +216,53 @@ def test_variante_rossa_senza_richiesta_di_sì():
     assert "Variante Rosso" in tpl
     dopo = tpl.split("Variante Rosso")[1]
     assert "sì pubblica" not in dopo
+
+
+RILEGGI = RADICE / ".claude" / "commands" / "rileggi-articoli.md"
+
+
+def rileggi():
+    return RILEGGI.read_text(encoding="utf-8")
+
+
+def test_rileggi_articoli_usa_il_registro():
+    t = Path(".claude/commands/rileggi-articoli.md").read_text()
+    assert "registro-articoli.md" in t and "guardiano-sito" in t
+
+
+def test_rileggi_frontmatter_e_fonti_ammesse():
+    meta = leggi_frontmatter(RILEGGI)
+    assert meta["description"]
+    t = rileggi()
+    assert "fonti-ammesse.md" in t
+    assert (RADICE / "fonti-ammesse.md").is_file()
+
+
+def test_rileggi_soglia_90_giorni_e_nessun_articolo():
+    t = rileggi()
+    assert "90 giorni" in t
+    assert "nessun articolo da rileggere" in t
+
+
+def test_rileggi_scrive_in_riepiloghi_rilettura_e_propone_correzioni():
+    t = rileggi()
+    assert "riepiloghi/rilettura-AAAA-MM.md" in t
+    assert "non verificabile" in t
+    assert "correzione" in t
+    for parola in ["dato", "fonte", "data"]:
+        assert parola in t
+
+
+def test_rileggi_divieto_di_modificare_il_sito_come_ultima_riga():
+    ultima = [r for r in rileggi().strip().splitlines() if r.strip()][-1]
+    assert ultima == "NON modificare il sito: segnala soltanto a Matteo."
+
+
+def test_rileggi_agenti_citati_esistono():
+    t = rileggi()
+    citati = re.findall(r"`([a-z]+-[a-z-]+)`", t)
+    agenti = [n for n in citati if "/" not in n and not n.endswith(".md")]
+    assert "guardiano-sito" in agenti
+    for nome in agenti:
+        assert nome in AGENTI_TUTTI, nome
+        assert (RADICE / ".claude" / "agents" / f"{nome}.md").is_file(), nome
