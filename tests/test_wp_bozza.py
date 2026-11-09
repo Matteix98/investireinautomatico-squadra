@@ -1,9 +1,26 @@
+from datetime import datetime, timedelta, timezone
+
 import pytest
 import requests
 
 from strumenti.wp_bozza import programma, salva_bozza
 from tests.conftest import PASSWORD_FINTA, SITO_FINTO, UTENTE_FINTO, PostFinto, RispostaFinta
 
+
+def futura(minuti=60, ore_offset=1):
+    """Data ISO con offset esplicito, calcolata rispetto a 'ora'."""
+    fuso = timezone(timedelta(hours=ore_offset))
+    ora = datetime.now(timezone.utc) + timedelta(minutes=minuti)
+    return ora.astimezone(fuso).replace(microsecond=0).isoformat()
+
+
+def installa(monkeypatch, risposta):
+    finto = PostFinto(risposta)
+    monkeypatch.setattr(requests, "post", finto)
+    return finto
+
+
+# --- salva_bozza: comportamento base ---
 
 def test_salva_bozza_invia_sempre_draft(mock_post, env_wp):
     assert salva_bozza("T", "<p>x</p>", 3) == 42
@@ -29,18 +46,26 @@ def test_credenziali_mancanti(variabile, mock_post, env_wp, monkeypatch):
     assert mock_post.calls == 0
 
 
+# --- errori ed esposizione dei segreti ---
+
 def test_risposta_401_ferma_tutto(mock_post_401, env_wp):
     with pytest.raises(RuntimeError) as e:
         salva_bozza("T", "<p>x</p>", 3)
     assert "401" in str(e.value)
 
 
-def test_errore_non_espone_credenziali(mock_post_401, env_wp):
-    with pytest.raises(RuntimeError) as e:
-        salva_bozza("T", "<p>x</p>", 3)
-    messaggio = str(e.value) + repr(e.value)
-    assert PASSWORD_FINTA not in messaggio
-    assert UTENTE_FINTO not in messaggio
+def test_errore_non_espone_credenziali_ne_corpo(env_wp, monkeypatch):
+    segreto = "SEGRETO-NEL-CORPO"
+    for risposta in (
+        RispostaFinta(401, {"detail": segreto}, f"{segreto} {PASSWORD_FINTA} {UTENTE_FINTO}"),
+        RispostaFinta(201, {"id": 42, "status": "publish", "extra": segreto}, segreto),
+    ):
+        installa(monkeypatch, risposta)
+        with pytest.raises(RuntimeError) as e:
+            salva_bozza("T", "<p>x</p>", 3)
+        messaggio = str(e.value) + repr(e.value) + repr(e.value.args)
+        for valore in (segreto, PASSWORD_FINTA, UTENTE_FINTO):
+            assert valore not in messaggio
 
 
 def test_errore_di_rete_non_espone_credenziali(env_wp, monkeypatch):
@@ -55,50 +80,161 @@ def test_errore_di_rete_non_espone_credenziali(env_wp, monkeypatch):
     assert e.value.__suppress_context__
 
 
+def test_password_non_latin1_non_trapela(mock_post, env_wp, monkeypatch):
+    password = "pass’word-finta"
+    monkeypatch.setenv("WP_APP_PASSWORD", password)
+    with pytest.raises(RuntimeError) as e:
+        salva_bozza("T", "<p>x</p>", 3)
+    assert password not in str(e.value) + repr(e.value) + repr(e.value.args)
+    assert e.value.__cause__ is None
+
+
+def test_unicode_error_dalla_libreria_non_trapela(env_wp, monkeypatch):
+    def esplode(url, **kwargs):
+        raise UnicodeEncodeError("latin-1", kwargs["auth"][1], 0, 1, "non codificabile")
+
+    monkeypatch.setattr(requests, "post", esplode)
+    with pytest.raises(RuntimeError) as e:
+        salva_bozza("T", "<p>x</p>", 3)
+    assert PASSWORD_FINTA not in str(e.value) + repr(e.value) + repr(e.value.args)
+    assert e.value.__cause__ is None
+
+
 def test_redirect_non_seguiti_e_trattati_come_errore(env_wp, monkeypatch):
-    finto = PostFinto(RispostaFinta(301, {}))
-    monkeypatch.setattr(requests, "post", finto)
+    finto = installa(monkeypatch, RispostaFinta(301, {}))
     with pytest.raises(RuntimeError):
         salva_bozza("T", "<p>x</p>", 3)
     assert finto.last_kwargs["allow_redirects"] is False
 
 
 def test_risposta_senza_id(env_wp, monkeypatch):
-    monkeypatch.setattr(requests, "post", PostFinto(RispostaFinta(201, {})))
+    installa(monkeypatch, RispostaFinta(201, {"status": "draft"}))
     with pytest.raises(RuntimeError):
         salva_bozza("T", "<p>x</p>", 3)
 
 
+@pytest.mark.parametrize("identificativo", [0, -5, "abc", None, True])
+def test_id_risposta_non_valido(identificativo, env_wp, monkeypatch):
+    installa(monkeypatch, RispostaFinta(201, {"id": identificativo, "status": "draft"}))
+    with pytest.raises(RuntimeError):
+        salva_bozza("T", "<p>x</p>", 3)
+
+
+def test_risposta_non_json(env_wp, monkeypatch):
+    class NonJson(RispostaFinta):
+        def json(self):
+            raise ValueError("non e' json")
+
+    installa(monkeypatch, NonJson(201, {}, "<html>"))
+    with pytest.raises(RuntimeError):
+        salva_bozza("T", "<p>x</p>", 3)
+    installa(monkeypatch, NonJson(200, {}, "<html>"))
+    with pytest.raises(RuntimeError):
+        programma(42, futura(), approvato=True)
+
+
+def test_risposta_json_non_oggetto(env_wp, monkeypatch):
+    installa(monkeypatch, RispostaFinta(201, [1, 2]))
+    with pytest.raises(RuntimeError):
+        salva_bozza("T", "<p>x</p>", 3)
+
+
+# --- C1: mai pubblicare ---
+
+@pytest.mark.parametrize("stato", ["publish", "pending", "private", None])
+def test_salva_bozza_stato_diverso_da_draft_e_errore(stato, env_wp, monkeypatch):
+    installa(monkeypatch, RispostaFinta(201, {"id": 42, "status": stato}))
+    with pytest.raises(RuntimeError):
+        salva_bozza("T", "<p>x</p>", 3)
+
+
+@pytest.mark.parametrize("stato", ["publish", "draft", "pending", None])
+def test_programma_stato_diverso_da_future_e_errore(stato, env_wp, monkeypatch):
+    installa(monkeypatch, RispostaFinta(200, {"id": 42, "status": stato}))
+    with pytest.raises(RuntimeError):
+        programma(42, futura(), approvato=True)
+
+
 def test_programma_senza_approvazione_non_fa_richieste(mock_post, env_wp):
     with pytest.raises(PermissionError):
-        programma(42, "2026-11-17T07:00:00", approvato=False)
+        programma(42, futura(), approvato=False)
     assert mock_post.calls == 0
-
-
-def test_programma_approvato_imposta_future_e_data(mock_post, env_wp):
-    assert programma(42, "2026-11-17T07:00:00", approvato=True) is None
-    assert mock_post.last_url == SITO_FINTO + "/wp-json/wp/v2/posts/42"
-    assert mock_post.last_json == {"status": "future", "date": "2026-11-17T07:00:00"}
 
 
 def test_programma_approvato_deve_essere_true_esatto(mock_post, env_wp):
     with pytest.raises(PermissionError):
-        programma(42, "2026-11-17T07:00:00", approvato="si")
+        programma(42, futura(), approvato="si")
     assert mock_post.calls == 0
 
 
-def test_programma_data_non_valida(mock_post, env_wp):
+def test_programma_approvato_imposta_future_e_data(mock_post, env_wp):
+    data = futura()
+    assert programma(42, data, approvato=True) is None
+    assert mock_post.last_url == SITO_FINTO + "/wp-json/wp/v2/posts/42"
+    assert mock_post.last_json == {"status": "future", "date": data}
+
+
+def test_programma_data_senza_offset_rifiutata(mock_post, env_wp):
+    senza_offset = (datetime.now() + timedelta(hours=2)).replace(microsecond=0).isoformat()
+    with pytest.raises(ValueError) as e:
+        programma(42, senza_offset, approvato=True)
+    assert "offset" in str(e.value)
+    assert mock_post.calls == 0
+
+
+@pytest.mark.parametrize("data", ["domani", "", "2026-13-45T99:00:00+01:00"])
+def test_programma_data_non_valida(data, mock_post, env_wp):
     with pytest.raises(ValueError):
-        programma(42, "domani", approvato=True)
+        programma(42, data, approvato=True)
+    assert mock_post.calls == 0
+
+
+def test_programma_data_passata_rifiutata(mock_post, env_wp):
+    with pytest.raises(ValueError):
+        programma(42, futura(minuti=-60), approvato=True)
+    assert mock_post.calls == 0
+
+
+def test_programma_data_troppo_vicina_rifiutata(mock_post, env_wp):
+    with pytest.raises(ValueError):
+        programma(42, futura(minuti=5), approvato=True)
+    assert mock_post.calls == 0
+
+
+def test_programma_data_oltre_dieci_minuti_accettata(mock_post, env_wp):
+    programma(42, futura(minuti=15), approvato=True)
+    assert mock_post.calls == 1
+
+
+def test_programma_offset_diversi_confrontati_in_utc(mock_post, env_wp):
+    programma(42, futura(minuti=60, ore_offset=-8), approvato=True)
+    assert mock_post.calls == 1
+    with pytest.raises(ValueError):
+        programma(42, futura(minuti=5, ore_offset=9), approvato=True)
+
+
+@pytest.mark.parametrize("post_id", [0, -1, True, "42", None])
+def test_programma_post_id_non_valido(post_id, mock_post, env_wp):
+    with pytest.raises(ValueError):
+        programma(post_id, futura(), approvato=True)
     assert mock_post.calls == 0
 
 
 def test_programma_errore_http(mock_post_401, env_wp):
     with pytest.raises(RuntimeError) as e:
-        programma(42, "2026-11-17T07:00:00", approvato=True)
+        programma(42, futura(), approvato=True)
     assert "401" in str(e.value)
     assert PASSWORD_FINTA not in str(e.value)
 
+
+def test_nessuna_richiesta_ha_stato_diverso_da_draft_o_future(mock_post, env_wp):
+    salva_bozza("T", "<p>x</p>", 3)
+    programma(42, futura(), approvato=True)
+    assert [p["status"] for p in mock_post.payloads] == ["draft", "future"]
+    assert all(p["status"] in ("draft", "future") for p in mock_post.payloads)
+
+
+# --- DRY_RUN ---
 
 def test_dry_run_non_fa_richieste(mock_post, env_wp, monkeypatch):
     monkeypatch.setenv("DRY_RUN", "1")
@@ -108,18 +244,64 @@ def test_dry_run_non_fa_richieste(mock_post, env_wp, monkeypatch):
 
 def test_dry_run_programma_non_fa_richieste(mock_post, env_wp, monkeypatch):
     monkeypatch.setenv("DRY_RUN", "1")
-    assert programma(42, "2026-11-17T07:00:00", approvato=True) is None
+    assert programma(42, futura(), approvato=True) is None
     assert mock_post.calls == 0
 
 
 def test_dry_run_programma_senza_approvazione_resta_vietato(mock_post, env_wp, monkeypatch):
     monkeypatch.setenv("DRY_RUN", "1")
     with pytest.raises(PermissionError):
-        programma(42, "2026-11-17T07:00:00", approvato=False)
+        programma(42, futura(), approvato=False)
 
 
-def test_nessuno_stato_publish_nel_modulo():
-    from pathlib import Path
+# --- I1: validazione di WP_SITE ---
 
-    sorgente = (Path(__file__).resolve().parent.parent / "strumenti" / "wp_bozza.py").read_text(encoding="utf-8")
-    assert "publish" not in sorgente
+@pytest.mark.parametrize(
+    "sito",
+    [
+        "http://sito-finto.example",
+        "https://",
+        "https:///percorso",
+        "https://utente:segreto@sito-finto.example",
+        "https://utente@sito-finto.example",
+        "https://sito-finto.example?x=1",
+        "https://sito-finto.example#frammento",
+        "ftp://sito-finto.example",
+        "sito-finto.example",
+        "http://localhost.example.com",
+        "https://[::1",
+    ],
+)
+def test_wp_site_non_valido(sito, mock_post, env_wp, monkeypatch):
+    monkeypatch.setenv("WP_SITE", sito)
+    with pytest.raises(ValueError) as e:
+        salva_bozza("T", "<p>x</p>", 3)
+    assert sito not in str(e.value) + repr(e.value)
+    assert "segreto" not in str(e.value)
+    assert mock_post.calls == 0
+
+
+@pytest.mark.parametrize(
+    "sito",
+    ["http://localhost:8080", "http://127.0.0.1", "http://blog.localhost", "https://sito-finto.example/blog/"],
+)
+def test_wp_site_valido(sito, mock_post, env_wp, monkeypatch):
+    monkeypatch.setenv("WP_SITE", sito)
+    assert salva_bozza("T", "<p>x</p>", 3) == 42
+    assert mock_post.last_url == sito.rstrip("/") + "/wp-json/wp/v2/posts"
+
+
+# --- I3: validazione degli argomenti ---
+
+@pytest.mark.parametrize("titolo,html", [("", "<p>x</p>"), ("   ", "<p>x</p>"), ("T", ""), ("T", " \n ")])
+def test_titolo_o_html_vuoti(titolo, html, mock_post, env_wp):
+    with pytest.raises(ValueError):
+        salva_bozza(titolo, html, 3)
+    assert mock_post.calls == 0
+
+
+@pytest.mark.parametrize("categoria", [0, -1, True, "3", None, 3.0])
+def test_categoria_non_valida(categoria, mock_post, env_wp):
+    with pytest.raises(ValueError):
+        salva_bozza("T", "<p>x</p>", categoria)
+    assert mock_post.calls == 0

@@ -21,19 +21,24 @@ class RispostaFinta:
 class PostFinto:
     """Sostituisce requests.post: registra le chiamate e restituisce una risposta fissa."""
 
-    def __init__(self, risposta):
+    def __init__(self, risposta=None):
+        # Senza risposta fissa, simula WordPress: restituisce lo stato richiesto.
         self.risposta = risposta
         self.calls = 0
         self.last_url = None
         self.last_json = None
         self.last_kwargs = None
+        self.payloads = []
 
     def __call__(self, url, **kwargs):
         self.calls += 1
         self.last_url = url
         self.last_json = kwargs.get("json")
         self.last_kwargs = kwargs
-        return self.risposta
+        self.payloads.append(self.last_json)
+        if self.risposta is not None:
+            return self.risposta
+        return RispostaFinta(201, {"id": 42, "status": self.last_json["status"]})
 
 
 @pytest.fixture
@@ -46,7 +51,7 @@ def env_wp(monkeypatch):
 
 @pytest.fixture
 def mock_post(monkeypatch):
-    finto = PostFinto(RispostaFinta(201, {"id": 42}))
+    finto = PostFinto()
     monkeypatch.setattr(requests, "post", finto)
     return finto
 
