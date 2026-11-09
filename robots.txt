@@ -1,0 +1,23 @@
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+# Crawler AI di ricerca e citazione: consentiti esplicitamente
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: DuckAssistBot
+Allow: /
+
+# Crawler AI di addestramento: consentiti
+# (per bloccarli sostituisci "Allow: /" con "Disallow: /")
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://investireinautomatico.it/sitemap_index.xml

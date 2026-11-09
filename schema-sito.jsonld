@@ -1,0 +1,23 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://investireinautomatico.it/#organization",
+      "name": "Investire in Automatico",
+      "alternateName": "Investire poco, con metodo e in automatico",
+      "url": "https://investireinautomatico.it/",
+      "logo": "https://investireinautomatico.it/wp-content/uploads/2026/09/favicon-iia.png",
+      "slogan": "Investire poco, con metodo e in automatico.",
+      "founder": { "@id": "https://investireinautomatico.it/#person" },
+      "sameAs": ["URL_LINKEDIN", "URL_ALTRO_PROFILO"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://investireinautomatico.it/#person",
+      "name": "Matteo COGNOME",
+      "url": "https://investireinautomatico.it/chi-siamo/",
+      "sameAs": ["URL_LINKEDIN_PERSONALE"]
+    }
+  ]
+}

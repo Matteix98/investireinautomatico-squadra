@@ -1,0 +1,47 @@
+# Investire in Automatico
+
+> Educazione finanziaria in italiano per chi inizia a investire: ETF, PAC e tasse italiane spiegati senza gergo. Contenuti scritti con l'aiuto dell'IA e verificati da una persona. Non è consulenza finanziaria.
+
+## Guide principali
+
+- [Come iniziare a investire: la guida completa](https://investireinautomatico.it/come-iniziare-a-investire/): I cinque passi per iniziare, in ordine.
+- [Tasse sugli investimenti in Italia: la guida](https://investireinautomatico.it/tasse-sugli-investimenti-guida/): Aliquote e regole con fonti pubbliche, aggiornata a ottobre 2026.
+- [Cos'è un ETF e perché l'MSCI World](https://investireinautomatico.it/cose-un-etf-e-perche-lmsci-world-e-la-base-di-ogni-portafoglio/): Costi, diversificazione e inserimento in un PAC.
+
+## Articoli
+
+- [Imposta di bollo sul conto titoli: quanto costa davvero](https://investireinautomatico.it/imposta-di-bollo-conto-titoli/): Il bollo sul conto titoli è lo 0,2% annuo del valore degli investimenti. Come funziona, un esempio con i numeri e cosa controllare. Anno 2026.
+- [Perché Warren Buffett consiglia L’investitore intelligente di Graham](https://investireinautomatico.it/perche-buffett-consiglia-graham-investitore-intelligente/): Buffett ha definito il libro di Graham il migliore sugli investimenti mai scritto. Ecco cosa ha imparato da lui, il Signor Mercato e il margine di sicurezza spiegati in modo semplice.
+- [I migliori libri sugli investimenti per principianti: da Graham a Buffett](https://investireinautomatico.it/migliori-libri-investimenti-principianti/): I migliori libri sugli investimenti per principianti in italiano, da Graham a Buffett: una scheda onesta su ciascuno e l'ordine consigliato di lettura.
+- [Quanto investire ogni mese: come decidere la cifra giusta](https://investireinautomatico.it/quanto-investire-ogni-mese-budget/): Come decidere quanto investire ogni mese: regola 50/30/20, versamento automatico, esempi con stipendi diversi e cinque passi per una cifra sostenibile.
+- [ETF o BTP: differenze, rischi e quando scegliere](https://investireinautomatico.it/etf-o-btp-differenze-quando-scegliere/): ETF e BTP a confronto: rischi, tassazione, scadenza e rendimento. Quando ha senso l'uno, quando l'altro e perché non sono alternative dirette.
+- [Buffett e gli ETF: i principi del value investing in pratica](https://investireinautomatico.it/warren-buffett-etf-principi-value-investing/): Cosa consiglia Buffett a chi non è un professionista e quali principi del value investing si possono applicare con ETF e PAC, senza analizzare bilanci.
+- [Crolli di borsa storici: cosa insegnano a chi investe](https://investireinautomatico.it/crolli-di-borsa-storici-cosa-insegnano/): Bolla internet, crisi del 2008, Covid: quanto sono scesi i mercati, quanto ci hanno messo a recuperare e cinque lezioni pratiche per chi investe.
+- [Ribilanciamento del portafoglio: quando e come farlo](https://investireinautomatico.it/ribilanciamento-portafoglio-quando-e-come/): Il ribilanciamento riporta il portafoglio alla ripartizione scelta. Esempio numerico, tre metodi per farlo e quando conviene, con costi e tasse.
+- [Asset allocation: come dividere azioni e obbligazioni](https://investireinautomatico.it/asset-allocation-azioni-obbligazioni-come-scegliere/): Che cos'è l'asset allocation, come scegliere la ripartizione tra azioni e obbligazioni in base a orizzonte e tolleranza al rischio, con esempi numerici.
+- [Come leggere la scheda di un ETF: KID, ISIN e replica](https://investireinautomatico.it/come-leggere-la-scheda-di-un-etf-kid-isin-replica/): Il KID, l'ISIN, l'indicatore di rischio e la replica: una guida pratica per leggere la scheda di un ETF e non sbagliare prodotto prima di comprare.
+- [ETF ad accumulazione o distribuzione: cosa cambia davvero](https://investireinautomatico.it/etf-accumulazione-o-distribuzione-cosa-cambia/): Accumulazione o distribuzione? Come funzionano i dividendi negli ETF, quando si pagano le tasse e quale versione conviene a chi investe con un PAC.
+- [TER degli ETF: cos'è e quanto pesa sul tuo rendimento](https://investireinautomatico.it/ter-etf-costi-come-confrontarli/): Il TER è il costo annuo di un ETF: scopri cos'è, come confrontarlo e quanto può pesare in 25 anni con una simulazione su un PAC da 100€ al mese.
+- [Le 5 trappole psicologiche che rovinano chi investe](https://investireinautomatico.it/trappole-psicologiche-investire/): Le cinque trappole psicologiche più comuni per chi investe (perdite, FOMO, gregge, eccesso di fiducia) e le regole semplici per difendersi.
+- [Tasse sugli ETF in Italia: guida semplice 2026](https://investireinautomatico.it/tasse-sugli-etf-in-italia-guida-semplice-2026/): Come sono tassati gli ETF in Italia: 26% sui guadagni, 12,5% sui titoli di Stato, bollo 0,2%, minusvalenze e regime amministrato, con esempi.
+- [Fondo di emergenza: quanto serve e dove tenerlo](https://investireinautomatico.it/fondo-di-emergenza-quanto-serve-e-dove-tenerlo/): Quanti mesi di spese servono, dove tenere il fondo di emergenza e come costruirlo passo dopo passo prima di iniziare a investire in ETF.
+- [Quanto rende un PAC da 100€ al mese? Simulazione reale](https://investireinautomatico.it/quanto-rende-pac-100-euro-al-mese/): Simulazione di un PAC da 100€ al mese a 10, 20 e 30 anni con rendimenti al 3%, 5% e 7%, e cosa tolgono tasse, costi e inflazione al risultato.
+- [Come iniziare a investire: la guida completa](https://investireinautomatico.it/come-iniziare-a-investire/): I cinque passi per iniziare a investire, in ordine: il tempo, quanto serve, cosa si compra, come versare e dove aprire il conto. Con i link agli articoli di approfondimento.
+- [Come aprire un conto per investire: guida 2026](https://investireinautomatico.it/come-aprire-un-conto-per-investire-guida-2026/): Come aprire un conto per investire nel 2026: differenza tra conto corrente, titoli e deposito, i 5 criteri per scegliere il broker, i documenti necessari e come impostare il primo PAC.
+- [PAC vs PIC: quale strategia scegliere per iniziare a investire](https://investireinautomatico.it/pac-vs-pic-quale-strategia-scegliere-per-iniziare-a-investire/): PAC o PIC? Le differenze tra piano di accumulo e versamento in un'unica soluzione, quando conviene l'uno o l'altro, e come li combino io nel mio portafoglio.
+- [Cos'è un ETF e perché l'MSCI World è la base di ogni portafoglio](https://investireinautomatico.it/cose-un-etf-e-perche-lmsci-world-e-la-base-di-ogni-portafoglio/): Cos'è un ETF, come funziona l'MSCI World e perché conviene partire da qui: costi, diversificazione e come inserirlo in un PAC. Guida chiara per chi inizia.
+- [Perché iniziare presto conta più di quanto versi: l’esempio di Marco e Luca](https://investireinautomatico.it/investireinautomatico-it-segreto-pigri-investire/): Bastano 50€ al mese e un piano automatico per iniziare davvero. Perché rimandare costa più di quanto pensi, e come attivare la macchina in pochi minuti.
+- [Interesse composto: come far crescere piccoli risparmi nel tempo](https://investireinautomatico.it/interesse-composto-piccoli-risparmi/): Come l'interesse composto trasforma piccoli versamenti costanti in un capitale: esempi concreti e perché iniziare presto conta più che iniziare con tanto.
+- [Come proteggere i risparmi dall’inflazione nel 2026](https://investireinautomatico.it/come-proteggere-i-risparmi-dallinflazione-nel-2026-smettila-di-regalare-i-tuoi-10-000e-alla-banca/): Con l'inflazione i soldi fermi sul conto perdono valore ogni anno. Come proteggere i risparmi nel 2026 tra conti remunerati, ETF e piani di accumulo.
+
+## Strumenti
+
+- [Calcolatore PAC netto](https://investireinautomatico.it/calcolatore-pac-netto-tasse-costi-inflazione/): Capitale finale al netto di TER, bollo, tasse e inflazione.
+- [Confronta due ETF](https://investireinautomatico.it/confronta-due-etf-costi-tracking/): TER e replica di due ETF sullo stesso indice.
+
+## Optional
+
+- [Metodo editoriale](https://investireinautomatico.it/metodo-editoriale/): Come nascono i contenuti e come si usa l'IA.
+- [La libreria dell'investitore](https://investireinautomatico.it/libreria/): Libri consigliati.
+- [Tutti gli articoli](https://investireinautomatico.it/articoli/): Indice completo.
+- [Contatti](https://investireinautomatico.it/contatti/)

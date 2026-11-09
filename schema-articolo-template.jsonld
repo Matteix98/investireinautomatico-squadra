@@ -1,0 +1,10 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "TITOLO ARTICOLO",
+  "datePublished": "AAAA-MM-GGTHH:MM:SS+00:00",
+  "dateModified": "AAAA-MM-GGTHH:MM:SS+00:00",
+  "inLanguage": "it-IT",
+  "author": { "@id": "https://investireinautomatico.it/#person" },
+  "publisher": { "@id": "https://investireinautomatico.it/#organization" }
+}
