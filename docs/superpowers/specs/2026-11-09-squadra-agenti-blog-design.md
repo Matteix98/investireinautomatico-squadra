@@ -16,7 +16,7 @@ Limite onesto: l'approvazione la decide Google. La squadra può migliorare quali
 - Blog WordPress su Hostinger, categoria investimenti per principianti (ETF, PAC).
 - Gestione via API REST con password applicazione.
 - Il sito ha già: calcolatori, pagine legali (Privacy, Cookie, Disclaimer), dichiarazione sull'uso dell'IA e metodo editoriale, avviso sui link affiliati Amazon, sezioni Libreria, Come investo, Chi Sono.
-- Calendario già concordato: 2 articoli a settimana (martedì e venerdì, ore 7:00), almeno 900 parole e 1 immagine, foto reali gratuite, nessuna immagine generata con IA.
+- Calendario già concordato: 3 articoli a settimana (lunedì, mercoledì e venerdì, ore 7:00; decisione di Matteo del 2026-11-09), almeno 900 parole e 1 immagine, foto reali gratuite, nessuna immagine generata con IA.
 - Esiste già una prima versione di sei agenti e due comandi nella cartella `geo-investireinautomatico` (`.claude/agents`, `.claude/commands`).
 
 ## 3. Decisioni prese

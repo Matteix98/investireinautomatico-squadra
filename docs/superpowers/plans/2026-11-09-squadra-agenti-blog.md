@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Due articoli a settimana, martedì e venerdì alle 7:00; almeno 900 parole e 1 immagine per articolo.
+- Tre articoli a settimana, lunedì, mercoledì e venerdì alle 7:00 (decisione di Matteo del 2026-11-09); almeno 900 parole e 1 immagine per articolo.
 - Foto reali gratuite (Pexels, Unsplash, Pixabay) o screenshot veri; nessuna immagine generata con IA.
 - Nessuna pubblicazione senza il sì esplicito di Matteo; il silenzio vale come no.
 - Gli agenti salvano su WordPress solo come bozza.
@@ -258,7 +258,7 @@ def test_dry_run_non_fa_richieste(mock_post, env_wp, monkeypatch):
 - Consumes: `/ciclo-editoriale`, `/controllo-sito`, le variabili del Task 7.
 
 - [ ] **Step 1: Matteo inserisce `WP_SITE`, `WP_USER`, `WP_APP_PASSWORD`** nel campo protetto delle impostazioni dell'ambiente (in chat non passano mai). Io lo guido passo passo e verifico solo che le variabili esistano, senza leggerne i valori.
-- [ ] **Step 2: Creare le due attività** con orario di Roma: preparazione bozza domenica e mercoledì alle 18:07 (`CRON_TZ=Europe/Rome 7 18 * * 0,3`), controllo del sito il lunedì alle 8:07 (`CRON_TZ=Europe/Rome 7 8 * * 1`). Gli orari vanno confermati con Matteo prima di crearli.
+- [ ] **Step 2: Creare le due attività** con orario di Roma: preparazione bozza giovedì, venerdì e sabato alle 18:07 (`CRON_TZ=Europe/Rome 7 18 * * 4,5,6`, aggiornato il 2026-11-09), controllo del sito il lunedì alle 8:07 (`CRON_TZ=Europe/Rome 7 8 * * 1`). Gli orari vanno confermati con Matteo prima di crearli.
 - [ ] **Step 3: Provare con `DRY_RUN=1`**: far partire la preparazione una volta e verificare che il riepilogo compaia e che WordPress non sia stato toccato.
 - [ ] **Step 4: Commit** `git commit -m "chore: attività programmate in modalità di prova"`.
 

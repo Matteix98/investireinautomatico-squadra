@@ -11,7 +11,7 @@ Prima di creare o modificare qualsiasi cosa (articoli, pagine, schema, struttura
 ## Regole del progetto
 - Non pubblicare mai nulla senza la mia approvazione: passami prima la bozza.
 - Ogni dato fiscale italiano va verificato su fonti ufficiali (leggi, circolari Agenzia delle Entrate) prima di scriverlo.
-- Articoli: almeno 900 parole e 1 immagine. Cadenza: 2 a settimana (martedì e venerdì, ore 7:00).
+- Articoli: almeno 900 parole e 1 immagine. Cadenza: 3 a settimana (lunedì, mercoledì e venerdì, ore 7:00). Le 3 bozze della settimana si preparano giovedì, venerdì e sabato sera e Matteo le legge in un'unica sessione (domenica); ogni articolo resta comunque da approvare.
 - Immagini: foto reali gratuite (es. Pexels) o screenshot veri, non immagini generate con IA.
 - Tono: umano, da principiante che impara, non "da IA". Il sito dichiara che i testi sono scritti con l'IA e controllati da me.
 - Esposizione personale minima: niente dettagli privati né sul portafoglio.
