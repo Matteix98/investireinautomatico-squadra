@@ -45,3 +45,8 @@ Da `riepiloghi/2026-11-09-inflazione-risparmi-foto.md`. La foto la inserisce Mat
 ## Richiesta
 sì pubblica lunedì 16/11 7:00 / no
 (Il silenzio vale no. Non è stato pubblicato nulla.)
+
+## Esito (2026-11-10)
+Matteo ha detto sì ("sì pubblica lunedì 16/11 7:00") e poi "sì correggi". Prima del caricamento è stata aggiunta la sezione "Fonti" in fondo (4 link) e "in cima alla pagina" è diventato "in fondo alla pagina". Nessun dato, calcolo o avviso è cambiato. Nuova impronta sha256 della bozza: 482ba9114bed9c794c218fc81329054d8c108ac089498f7e9eaf0596ca40c0d3 (controlli.py --link: [], exit 0).
+Salvato e programmato su WordPress dal browser di Matteo: ID 1905, stato "future", 2026-11-16 06:00 UTC = 07:00 Europe/Rome (il sito è in UTC), categoria Primi passi.
+Da fare: il 17/11 ricontrollare il comunicato ISTAT definitivo di ottobre (dati NIC e IPCA del testo sono provvisori) — l'articolo è già programmato per il 16/11.

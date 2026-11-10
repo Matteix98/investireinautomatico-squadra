@@ -103,7 +103,16 @@ Riassumo quello che ho capito, senza pretese di dare consigli.
 
 Capire l'inflazione non significa sapere come difendersi da essa. Quello dipende dalla situazione di ognuno e questo articolo non vuole indicare strade. Serve però a leggere con più attenzione le notizie sui prezzi e a ricordare che una cifra ferma sul conto non racconta tutta la storia.
 
-Le fonti che ho usato sono pubbliche e le trovi elencate in cima alla pagina. Se vuoi approfondire, partire da lì è il modo migliore.
+Le fonti che ho usato sono pubbliche e le trovi elencate in fondo alla pagina. Se vuoi approfondire, partire da lì è il modo migliore.
+
+## Fonti
+
+Fonti consultate il 9 novembre 2026:
+
+- [Banca d'Italia, Economia per tutti: Inflazione](https://economiapertutti.bancaditalia.it/notizie-e-rubriche/in-parole-semplici/inflazione/index.html)
+- [Banca d'Italia, Economia per tutti: Gli effetti dell'inflazione](https://economiapertutti.bancaditalia.it/notizie-e-rubriche/in-parole-semplici/inflazione/gli-effetti-dell-inflazione/index.html)
+- [BCE, Dichiarazione sulla strategia di politica monetaria (30 giugno 2025)](https://www.ecb.europa.eu/mopo/strategy/strategy-review/ecb.strategyreview202506_strategy_statement.it.html)
+- [ISTAT, Prezzi al consumo, dati provvisori di ottobre 2026](https://www.istat.it/comunicato-stampa/prezzi-al-consumo-dati-provvisori-ottobre-2026/)
 
 ## Avvisi
 
