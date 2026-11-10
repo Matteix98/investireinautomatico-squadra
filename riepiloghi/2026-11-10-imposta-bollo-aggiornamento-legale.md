@@ -1,37 +1,43 @@
-# Esito revisione legale: 2026-11-10-imposta-bollo-aggiornamento
+# Revisione legale: 2026-11-10-imposta-bollo-aggiornamento
 
-Bozza esaminata: /home/claude/investireinautomatico-squadra/bozze/2026-11-10-imposta-bollo-aggiornamento.md (aggiornamento del post 1623)
+- Bozza esaminata: bozze/2026-11-10-imposta-bollo-aggiornamento.md (riletta per intero, 143 righe)
+- Impronta sha256 della bozza esaminata (fornita dal comando): 0f8477726408fc148c9692462252db111d038d0f31f8fc64f4cf250b789a6350
+- Revisore: revisore-legale (non è un avvocato; per i dubbi di legge serve un professionista)
+- Differenze rispetto alla revisione precedente (segnalate dal comando): precisate due formulazioni (minimo attribuito alla nota 3-ter; proporzionalità al periodo rendicontato / giorni effettivi rendicontati). Ho riletto tutto il testo: le modifiche non toccano avvisi, affiliazione, privacy o IA.
 
-Impronta sha256 ricevuta dal comando: b60d084bb9202c4b2bcd87d4db4f4778762a7184034a0249b667fe0eb8e4bf82
-Verifica dell'impronta: NON eseguita. In questa sessione non ho uno strumento per calcolare l'hash. Ho letto il file così com'era il 10 novembre 2026, ma non posso confermare che coincida con l'impronta. Da verificare a cura del comando (sha256sum).
+## Esito: OK (riferito a questa impronta)
 
-## Esito: DA CORREGGERE (un punto minore, formale)
+Nessun problema bloccante. Sotto, due note non bloccanti.
 
-Il contenuto è conforme. Resta una sola correzione di forma sugli avvisi.
+## Avvisi obbligatori (da avvisi-standard.md)
 
-## Avvisi obbligatori (avvisi-standard.md)
-
-| Avviso | Presente | Note |
+| Avviso | Richiesto | Presente |
 |---|---|---|
-| Non è consulenza finanziaria | Sì, ma modificato | Riga 139: "Non è consulenza finanziaria né fiscale: ...". La frase standard è "Non è consulenza finanziaria: ..." e va copiata senza cambiarla. |
-| Rischio di perdita del capitale, rendimenti passati | Sì, identica | Riga 140 |
-| Disclosure di affiliazione (Amazon Associates) | Non richiesta | Nessun link affiliato: i link sono interni al sito o a fonti ufficiali (Normattiva, Agenzia delle Entrate, Berkshire Hathaway). |
-| Uso dell'IA, testi controllati dall'autore | Sì, identica | Riga 141, più la "Nota di metodo" alla riga 143 |
+| Non è consulenza finanziaria: questo blog ha solo scopo informativo e nessun contenuto è una raccomandazione personalizzata. | sì | SÌ, riga 139, testo identico |
+| Investire comporta il rischio di perdita del capitale e i rendimenti passati non garantiscono quelli futuri. | sì | SÌ, riga 140, testo identico |
+| Disclosure di affiliazione (Amazon Associates / broker) | solo se ci sono link affiliati | NON NECESSARIA: nessun link affiliato. I link sono solo interni al sito e a fonti ufficiali (Normattiva, Agenzia delle Entrate, Berkshire Hathaway). Assente correttamente |
+| I testi di questo blog sono scritti con l'aiuto dell'intelligenza artificiale e controllati dall'autore. | sì | SÌ, riga 141, testo identico. Ripetuta anche nella "Nota di metodo" (riga 143) |
 
-## Problemi e correzioni proposte
+## Altri controlli della checklist
 
-1. Riga 139, avviso non verbatim ("né fiscale" inserito). Correzione proposta: usare la frase standard esatta, "Non è consulenza finanziaria: questo blog ha solo scopo informativo e nessun contenuto è una raccomandazione personalizzata." L'aspetto fiscale è già coperto in riga 15 ("non consulenza fiscale né finanziaria"). Se si vuole tenerlo anche in chiusura, aggiungerlo come riga separata. Il controllo script ha passato la bozza, quindi è un punto di coerenza con la regola "senza cambiarle", non un blocco tecnico.
+- Consulenza personalizzata, "compra/vendi": nessuna. Le righe 86-90 invitano a controllare documenti e rendiconto, senza indicare prodotti o scelte. Le righe 15 e 143 precisano che non è consulenza fiscale né finanziaria.
+- Promesse di rendimento: nessuna. La simulazione PAC (righe 72-82) è dichiarata "puramente illustrativa, non una previsione", con ipotesi esplicite (5% ipotetico, esclusi costi e plusvalenze). Il rischio è richiamato nell'avviso di riga 140.
+- Casi che richiedono un professionista: il testo rimanda correttamente a commercialista o fonti ufficiali per intermediari esteri, partita IVA, successioni e rapporti all'estero (righe 53, 94, 112, 124). Anche la parte sul comma 2-ter (righe 27-31, 49) è prudente: non classifica i singoli prodotti e rinvia alla documentazione e all'intermediario.
+- Privacy: nessun dato personale dell'autore o di terzi. Nessun dettaglio su portafoglio privato. Il contatto passa dalla pagina Contatti.
+- Immagini: nessuna nuova (front matter "invariata"). Non ho potuto verificare la licenza dell'immagine già pubblicata (post 1623): non è nella bozza.
+- Citazioni e copia di testo: l'unica citazione è la frase di Graham riportata da Buffett (righe 66-68). È breve, attribuita, indicata come traduzione libera e con fonte in elenco (riga 135). Non ho trovato frasi copiate da altri siti. Le norme e le circolari sono parafrasate con rimando alla fonte.
+- Fonti: i 4 link del front matter coincidono con la sezione Fonti (righe 132-135).
 
-## Altri punti verificati (nessun problema)
+## Problemi da correggere
 
-- Nessuna raccomandazione personalizzata né "compra/vendi". Il testo è descrittivo; per i casi particolari (esteri, partita IVA, successioni) rimanda al commercialista, come richiesto per i casi dubbi.
-- Nessuna promessa di rendimento. La simulazione PAC (righe 72-82) è dichiarata "puramente illustrativa, non una previsione", con rendimento "ipotetico", ed esclude costi e imposte. Il rischio di perdita è nell'avviso di chiusura.
-- Avviso informativo/non consulenza anche in testa (riga 15), con link a /metodo-editoriale/.
-- Privacy: nessun dato personale dell'autore o di terzi. Il rimando a /contatti/ è già previsto dal sito.
-- Citazione: Graham tramite lettera Berkshire 2008. Verificato sul PDF: "Price is what you pay; value is what you get." (pag. 5). Frase breve, attribuita, con traduzione libera dichiarata e fonte linkata. Nessun testo copiato da altri siti rilevato.
-- Immagine: "invariata", quella già pubblicata. Non posso controllarne la licenza da qui. Se il post 1623 non ha crediti o licenza documentati, serve verificarli. Non è un problema nuovo di questa bozza.
-- Dati fiscali (aliquota, note 3-bis e 3-ter, importi 34,20 €, 5.000 €, 14.000 €, date): non modificati né rivalutati da me. Restano affidati al verificatore-fonti, come da regola.
+Nessuno.
 
-## Nota
+## Note non bloccanti (nessuna modifica richiesta)
 
-Non ho modificato la bozza.
+1. Riga 15 e Fonti: le dichiarazioni "ricontrollate il 10 novembre 2026", "in vigore dal 23 maggio al 31 dicembre 2026" e "Fonti consultate il 10 novembre 2026" sono affermazioni verificabili. Non ho una shell né ho riaperto Normattiva o i PDF dell'Agenzia delle Entrate in questa revisione. Cifre, aliquote (0,2%), minimo 1,81 €, 34,20 €, 5.000 €, 14.000 €, norme e date (comprese le due formulazioni precisate: nota 3-ter e giorni effettivi rendicontati, righe 39, 43, 70) non le ho verificate io: spettano al verificatore-fonti. Non le ho modificate. Se Matteo vuole garanzia sulla data di vigenza, deve controllare personalmente Normattiva prima della pubblicazione. Per i dubbi fiscali di merito serve un professionista.
+2. Righe 66-68: non ho verificato che la frase compaia nella lettera 2008 di Berkshire. Il controllo spetta al verificatore-fonti. In caso di dubbio, togliere la citazione non cambia la conformità.
+
+## Condizioni
+
+- Nessuna pubblicazione senza il sì di Matteo (regola di progetto).
+- Questo esito vale solo per l'impronta indicata: ogni modifica successiva al testo richiede una nuova revisione.

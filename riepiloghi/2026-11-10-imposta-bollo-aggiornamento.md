@@ -1,46 +1,61 @@
-# Riepilogo: Imposta di bollo sul conto titoli: quanto costa davvero (aggiornamento del post 1623)
+# Riepilogo: Imposta di bollo sul conto titoli: quanto costa davvero (AGGIORNAMENTO del post già pubblicato)
 
 Slug: 2026-11-10-imposta-bollo-aggiornamento
 Bozza: bozze/2026-11-10-imposta-bollo-aggiornamento.md
-Impronta sha256 della bozza: 17206ecef5dd99d092801e597045f2a8bf6b209d296bfebc33962d5bf04a83e3
-ID WordPress: 1623 (post già pubblicato, da aggiornare solo dopo il sì di Matteo; ora non applicabile)
-Data proposta (Europe/Rome): nessuna (semaforo Rosso)
+Impronta sha256 della bozza: 0f8477726408fc148c9692462252db111d038d0f31f8fc64f4cf250b789a6350
+ID WordPress: 1623 (post già pubblicato, si aggiorna; non è un nuovo articolo)
+Data proposta (Europe/Rome): 2026-11-11 07:00 (mercoledì, prossimo slot della cadenza; l'aggiornamento si può fare anche subito, a tua scelta)
 
 ## Titolo
-- Titolo SEO: Imposta di bollo sul conto titoli: quanto costa davvero (da `2026-11-10-imposta-bollo-aggiornamento-seo.md`)
-- Slug di WordPress: imposta-di-bollo-conto-titoli (invariato, post 1623)
+- Titolo WordPress / titolo SEO (55 caratteri): Imposta di bollo sul conto titoli: quanto costa davvero
+- Slug WordPress: imposta-di-bollo-conto-titoli (resta quello del post 1623, non cambiarlo per non rompere l'URL)
+- Meta description: "Il bollo sul conto titoli è lo 0,2% annuo del valore degli investimenti. Come funziona, un esempio con i numeri e cosa controllare. Anno 2026."
+Fonte: riepiloghi/2026-11-10-imposta-bollo-aggiornamento-seo.md
 
 ## Semaforo
-ROSSO (non pubblicabile) - la bozza è cambiata dopo gli esiti di legale e verifiche, e restano dati fiscali "non verificabili" nelle tabelle (semaforo.md, sezione Rosso).
+GIALLO - dati tutti verificati e verifiche, legale e controlli sulla stessa impronta, ma manca `-foto.md` (foto del post 1623 senza licenza documentata), ci sono due "non verificabile" non fiscali e i dati fiscali poggiano sui brani incollati da te, non sulle pagine ufficiali lette dai verificatori (semaforo.md, sezione Giallo).
 
-## Motivi del Rosso (e cosa correggere)
-
-1. **Impronta diversa dal legale.** `-legale.md` riporta l'impronta b60d084bb9202c4b2bcd87d4db4f4778762a7184034a0249b667fe0eb8e4bf82 e il revisore dichiara di non aver potuto calcolarla. L'impronta attuale è 17206ecef5dd...83e3. Le due non coincidono: la bozza è cambiata dopo la revisione legale. Inoltre `-legale.md` dice ancora "DA CORREGGERE" (avviso "Non è consulenza finanziaria"). La correzione è stata applicata, ma nessun esito OK la copre. Da fare: nuova revisione legale sulla bozza con impronta 17206ece....
-2. **Esito di `controlli.py --link` senza impronta.** Mi è stato comunicato l'esito `[]` ma non l'impronta del file controllato. Non posso dimostrare che si riferisca alla bozza finale. Da fare: rieseguire i controlli sul file finale e riportarne l'impronta.
-3. **Righe "non verificabili" nelle tabelle, riformulate ma mai riverificate.** V1 riga 17 (BTP/titoli di Stato nel bullet "Mettilo nei conti"), V1 righe 19 e 27 / V2 riga 14 (definizione di ente gestore, "fisso nel tempo"). La bozza ora le attenua, ma i giri massimi (2) sono finiti e nessun verificatore ha controllato il testo nuovo. Per semaforo.md un valore che nelle tabelle è "non verificabile" è Rosso, e le modifiche dopo le verifiche sono Rosso.
-4. **Dato fiscale su fonte letta solo in parte.** La nota 3-ter è stata letta troncata dopo "buoni postali fruttiferi". La bozza afferma, in più punti (sezione Aliquota, bullet "Mettilo nei conti", FAQ BTP), che nel testo letto non risulta alcuna esenzione per i titoli di Stato. Non è dimostrabile senza la nota intera. Da fare: Matteo legge per intero la nota 3-ter su Normattiva e la trascrive nel file di lettura diretta, poi un giro di verifica.
-5. **Verifiche non indipendenti dalle fonti.** I verificatori non hanno aperto Normattiva, la Circolare 48/E e la Risposta 496: hanno usato i brani letti da Matteo nel Chrome. Solo la lettera Buffett è stata aperta direttamente. I calcoli non sono stati rieseguiti da loro ma controllati a mano.
+Perché non Verde: manca il file foto (punto Giallo); due "non verificabile" non fiscali; la citazione di Buffett e i calcoli hanno solo fonte non primaria (il verificatore 1 le classifica "altro", il 2 classifica Buffett come primaria ammessa: classificazione non concorde, prudenza = "altro"); i giri di verifica sono stati 7 invece dei 2 previsti.
+Perché non Rosso: nessuna condizione Rosso risulta dimostrata dai file (vedi sotto). Il limite dei 2 giri di correzione è superato, ma alla fine le due verifiche e il legale sono OK sulla bozza finale: lo segnalo, la decisione è tua.
 
 ## Dati verificati
-Confronto con V1 (30 righe) e V2 (27 righe). Cifre e norme della bozza che trovano riscontro OK in entrambe: art. 13 testo vigente 23-5/31-12-2026; aliquota 2 per mille dal 2014 (1 per mille nel 2012, 1,5 nel 2013); minimo 34,20 € solo 2012-2013; 34,20 € per conto corrente e libretti (comma 2-bis); soglia 5.000 € (nota 3-bis); tetto 14.000 € solo per non persone fisiche; proporzione ai giorni; 31 dicembre o chiusura; esenzioni del comma 2-ter (fondi pensione, PEPP, fondi sanitari); cripto-attività (art. 67 c.1 lett. c-sexies TUIR); Circolare 48/E del 21-12-2012; DM 24 maggio 2012; Risposta 496/2019; tabella 10/40/100/200 €; PAC 24.000 € versati, 30.872,63 €, 30.510,56 €, differenza circa 362 €; citazione Graham/Buffett 2008. Quasi tutte con fonte primaria ufficiale, ma le primarie sono state lette da Matteo e non dai verificatori. Eccezioni: calcoli (tipo "calcolo") e citazione Buffett (tipo "altro", ammessa solo per citazioni).
-Non verificabili o non riverificati dopo la modifica: elenco ai punti 3 e 4. Non verificabili e fuori dalle fonti ammesse: link interni, post 1623, frase "letto e verificato da me" (solo Matteo può confermarla).
-Fonti con più di 12 mesi: Circolare 48/E (2012) e Risposta 496 (2019), documenti normativi di riferimento. Date esatte della Risposta 496: nei brani c'è solo l'anno.
-Disaccordi tra V1 e V2: nessuno sulle cifre. V1 ha trattato come "non verificabile" l'affermazione sui BTP nel bullet, V2 come "corretto (da precisare)": differenza di giudizio, da segnalare.
+Secondo il mio conteggio sulla tabella della verifica 1 (giro 7): 35 righe, 34 OK e 1 "non verificabile". Delle 34 OK, 2 sono controlli di struttura/assenza (nessuna affermazione sugli ETF; sezione Fonti presente), quindi 32 dati con fonte. Di questi 26 hanno fonte primaria ufficiale (Normattiva DPR 642/1972 art. 13 e note 3-bis/3-ter, Circolare 48/E del 21-12-2012, Risposta 496/2019) e 6 non primaria: 5 calcoli locali (tabella 10/40/100/200, 24.000, ipotesi PAC, 30.872,63 / 30.510,56, differenza 362,07) e la citazione Graham/Buffett (lettera 2008).
+La verifica 2 (giro 7) ha le stesse affermazioni, tutte OK, nessun disaccordo di valore con la verifica 1.
+Ho confrontato ogni cifra, norma e data della bozza (0,2%; 1 e 1,5 per mille nel 2012-2013; 34,20 €; 1,81 €; 5.000 €; 14.000 €; 1-1-2009; DM 24-5-2012; Circolare 48/E 21-12-2012; Risposta 496/2019; vigenza 23-5/31-12-2026; art. 67 c. 1 lett. c-sexies TUIR; 200 €/mese, 10 anni, 5%) con le due tabelle: tutte presenti e coincidenti.
+Non verificabili (2, nessuno fiscale, nessuno nel corpo pubblicato in modo problematico):
+- "post WordPress 1623 (slug imposta-di-bollo-conto-titoli)" nel front matter: dato interno al sito, non entra nel corpo (verifica 1, riga 35).
+- Link interni al sito: esistenza non controllabile dai verificatori (verifica 2, ultima riga). Controllali tu in wp-admin.
+[DA VERIFICARE] residui nella bozza: nessuno.
+
+Limiti da conoscere:
+- I verificatori NON hanno aperto Normattiva e Agenzia delle Entrate (non raggiungibili con gli strumenti): hanno confrontato la bozza coi brani che hai incollato in riepiloghi/2026-11-10-imposta-bollo-lettura-diretta.md. Le tabelle dicono "primaria ufficiale" perché i brani vengono dalle pagine ufficiali, ma l'esito è "coerente col brano", non lettura diretta loro.
+- Comma 2-ter letto solo per estratti (con un'ellissi nell'elenco esenzioni). La bozza è scritta con cautela ("per il comma 2-ter questa guida riporta solo le esenzioni elencate"), quindi regge.
+- Data esatta della Risposta 496 non nei brani: la bozza scrive solo "del 2019" (corretto, nessun valore inventato).
+- Lettera Buffett: frase confermata via strumento che restituisce un estratto, non il PDF integro.
+
+## Disaccordi e riserve tra i verificatori
+- Nessun disaccordo su norme, aliquote, scadenze o cifre di calcolo.
+- Disaccordo minore sul tipo fonte della lettera Buffett (verifica 1 "altro", verifica 2 "primaria ammessa per citazioni"). Non è norma né cifra: lo segnalo, non lo risolvo.
+- Verifica 1, riserva non bloccante: la sezione esatta della pag. 12 della Circolare 48/E per la regola dei "giorni effettivi rendicontati" non è indicata nel brano (la frase della bozza è letterale ma il brano non prova che sia scritta proprio per i prodotti finanziari; a sostegno c'è la nota 3-ter sul "periodo rendicontato").
+- Verifica 1 e 2: "non per il deposito titoli" (comma 2-bis) è una deduzione, non una frase delle fonti. Ritenuta accettabile da entrambi.
+- Verifica 2, suggerimento non bloccante NON applicato (per non cambiare l'impronta): riga 133, sezione Fonti, "giorni del periodo rendicontato" andrebbe "giorni effettivi rendicontati".
 
 ## Frasi da leggere
-1. Sezione Aliquota e FAQ BTP: "Nel testo letto non risulta alcuna esenzione per i titoli di Stato..." perché la nota 3-ter è stata letta troncata.
-2. Bullet "Mettilo nei conti": "per i titoli di Stato non risulta un'esenzione nell'art. 13": ripete la stessa affermazione, senza il "testo letto".
-3. Sezione "Quando e come viene pagata" e FAQ "Chi applica il bollo?": ente gestore e DM 24 maggio 2012, attenuati dopo il giro 2 e non riveduti.
-4. Frase "Il bollo... si ripete ogni anno" (dopo la tabella PAC) e la base di calcolo attribuita alla Risposta 496: modificate dopo il giro 2.
-5. Per Matteo: il paragrafo personale è stato rimosso per tua decisione; il paragrafo sulle cripto-attività è presente su tua richiesta (lo conferma il testo vigente, V1 riga 3 e V2 riga 3, ma non è approfondito).
+1. Riga 39 (bullet sul minimo) e FAQ riga 104: "Per i prodotti finanziari la nota 3-ter non prevede un importo minimo dal 2014... eccezione buoni postali cartacei prima del 1° gennaio 2009, 1,81 €". È la correzione sostanziale dei giri 6-7 e contraddice il "minimo 34,20 €" che molti ricordano: controllala sulla nota 3-ter in Normattiva.
+2. Riga 43 (proporzionalità): "periodo rendicontato" (nota 3-ter) per le comunicazioni periodiche e "giorni effettivi rendicontati" (Circolare 48/E) per apertura/chiusura. Il punto della pag. 12 della Circolare non è localizzato dal brano.
+3. Righe 49, 90 e 108 (nessuna esenzione per titoli di Stato/BTP): vale per le note 3-bis e 3-ter lette per intero; per il comma 2-ter la bozza riporta solo le esenzioni elencate. Formulazione prudente ("non risulta"), ma letta da estratti.
+Inoltre riga 15: "Normattiva, in vigore dal 23 maggio al 31 dicembre 2026" e "ricontrollate il 10 novembre 2026": affermazioni che si reggono sui tuoi brani; il legale suggerisce di controllare tu la data di vigenza su Normattiva prima di pubblicare.
 
 ## Calcoli e controlli
-- `strumenti/calcoli.py`: `pac 200 10 0.05` = 30.872,63 (torna con la bozza); `pacbollo 200 10 0.05 0.002` = 30.510,56 (torna); differenza 362,07, in bozza "circa 362 €" (torna).
-- `strumenti/controlli.py --link`: esito `[]`, nessun problema segnalato, ma impronta del file controllato non comunicata (punto 2).
-- Revisore legale (`-legale.md`): DA CORREGGERE, riferito all'impronta b60d084b... (diversa dall'attuale). Unico rilievo, l'avviso standard "Non è consulenza finanziaria:", ora corretto in bozza (riga 139 con la frase standard), ma senza nuovo esito.
+- `strumenti/calcoli.py`: non rieseguito da me (nessuna shell). Esiti riportati da entrambe le verifiche, concordi: tabella 10 / 40 / 100 / 200 €; PAC 24.000 € versati; senza bollo 30.872,63 €; con bollo 30.510,56 €; differenza 362,07 € (bozza: "circa 362 €"). La verifica 2 ha ricalcolato a mano con scarto da arrotondamenti, coerente. Nessun calcolo che non torna.
+- `strumenti/controlli.py --link`: [] (nessun problema), 1.892 parole (minimo 900 rispettato). L'impronta dichiarata dal chiamante coincide con quelle delle verifiche e del legale; l'output di controlli.py non riporta l'impronta in proprio, quindi il legame con la bozza finale si basa sulla dichiarazione del chiamante.
+- Revisore legale (`riepiloghi/2026-11-10-imposta-bollo-aggiornamento-legale.md`): OK, stessa impronta 0f84...6350. Avvisi presenti: non è consulenza, rischio di perdita, dichiarazione IA. Affiliazione non necessaria (nessun link affiliato).
+- Impronte: bozza (passata) = verifica 1 giro 7 = verifica 2 giro 7 = legale. Tutte uguali.
+- Attenzione file vecchio: `riepiloghi/2026-11-10-imposta-bollo-aggiornamento-verifica-1.md` (senza "giro7") è di un giro precedente, con verdetto DA CORREGGERE e hash e7c15ea9...78b1. Non l'ho usato: le verifiche valide sono quelle "-giro7", sulla stessa impronta della bozza finale. Conviene archiviarlo o rinominarlo per evitare confusioni.
 
 ## Foto
-`riepiloghi/2026-11-10-imposta-bollo-aggiornamento-foto.md` non esiste. Immagine invariata (già nel post 1623), nessuna foto nuova. Licenza e autore non documentati qui. Il legale segnala di non poter controllare licenza e crediti dell'immagine esistente. Da solo sarebbe Giallo.
+`riepiloghi/2026-11-10-imposta-bollo-aggiornamento-foto.md` assente. Nessuna foto nuova: l'immagine resta quella già pubblicata nel post 1623, ma senza licenza né autore documentati (punto Giallo). Alt proposto se manca: "Estratto del conto titoli con la voce imposta di bollo accanto a una calcolatrice". Se vuoi chiudere il punto, recupera in wp-admin la fonte della foto e annota licenza e autore.
 
 ## Richiesta
-Variante Rosso: nessuna richiesta di "sì pubblica". Nota breve per Matteo: i 2 giri di correzione sono finiti e le ultime modifiche non sono state riviste. Serve una tua lettura completa della nota 3-ter, poi nuova revisione legale e nuovi controlli sul file con impronta 17206ece.... L'aggiornamento del post 1623 resta in sospeso e non parte senza il tuo sì. Il silenzio vale no.
+sì pubblica mercoledì 11 novembre 7:00 / no
+(Aggiornamento del post 1623: lo fai tu in wp-admin dopo il tuo sì. Il silenzio vale no. Prima, se puoi, controlla su Normattiva la nota 3-ter e la data di vigenza.)

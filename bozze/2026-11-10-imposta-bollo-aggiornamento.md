@@ -22,9 +22,9 @@ Per il quadro generale sulle imposte negli investimenti trovi la [guida alle tas
 
 ## Che cos'è l'imposta di bollo sul conto titoli
 
-È un'imposta annua calcolata sul **valore** dei prodotti finanziari che detieni, non sul guadagno. Pensa a una tassa sul "quanto hai", non sul "quanto hai guadagnato". È diversa dall'imposta sulle plusvalenze, di cui parliamo nella [guida alle tasse sugli ETF in Italia](/tasse-sugli-etf-in-italia-guida-semplice-2026/).
+È un'imposta annua calcolata sul **valore** dei prodotti finanziari che detieni, non sul guadagno. Pensa a una tassa sul "quanto hai", non sul "quanto hai guadagnato". Per le altre tasse sugli ETF c'è la [guida alle tasse sugli ETF in Italia](/tasse-sugli-etf-in-italia-guida-semplice-2026/).
 
-Si applica alle comunicazioni periodiche (estratti o rendiconti) che l'intermediario ti invia sui prodotti finanziari che detieni: l'art. 13, comma 2-ter, della Tariffa riguarda le comunicazioni relative ai prodotti finanziari.
+Si applica alle comunicazioni periodiche alla clientela relative ai prodotti finanziari che detieni: lo prevede l'art. 13, comma 2-ter, della Tariffa.
 
 La Circolare 48/E del 2012 dell'Agenzia delle Entrate indica che sono assoggettate al bollo le comunicazioni relative a valori mobiliari, a quote di organismi di investimento collettivo del risparmio (OICR) e a strumenti finanziari derivati. Questa guida non classifica i singoli prodotti, ETF compresi: se hai dubbi su un prodotto in particolare, guarda la sua documentazione o chiedi al tuo intermediario.
 
@@ -36,21 +36,21 @@ La buona notizia: il calcolo è una semplice moltiplicazione.
 
 L'aliquota è del **2 per mille annuo (0,2%)** a decorrere dal 2014 (era l'1 per mille nel 2012 e l'1,5 per mille nel 2013). Si applica al valore di mercato dei prodotti finanziari o, in mancanza, al valore nominale o di rimborso. Lo indica il comma 2-ter dell'art. 13 nel testo vigente (la base di calcolo è confermata anche dalla Circolare 48/E); l'aliquota del 2 per mille è richiamata dalla Risposta n. 496 del 2019 dell'Agenzia delle Entrate.
 
-- **Nessun importo minimo per i prodotti finanziari dal 2014.** La nota 3-ter prevedeva un minimo di 34,20 € solo per il 2012 e il 2013. I 34,20 € annui valgono oggi per gli estratti di conto corrente e i rendiconti dei libretti di risparmio delle persone fisiche (comma 2-bis), non per il deposito titoli. Per quei conti la nota 3-bis esclude l'imposta se la giacenza media complessiva non supera 5.000 €.
+- **Per i prodotti finanziari la nota 3-ter non prevede un importo minimo dal 2014**, con una sola eccezione: per i buoni postali fruttiferi cartacei emessi prima del 1° gennaio 2009 l'imposta è dovuta in misura minima di 1,81 € (nota 3-ter). La nota 3-ter prevedeva un minimo di 34,20 € solo per il 2012 e il 2013. I 34,20 € annui valgono oggi per gli estratti di conto corrente e i rendiconti dei libretti delle persone fisiche (comma 2-bis), non per il deposito titoli. Per quei conti la nota 3-bis esclude l'imposta se la giacenza media complessiva non supera 5.000 €.
 
 - **Il tetto di 14.000 € vale solo per i clienti che non sono persone fisiche.** Dal 2014 la nota 3-ter fissa il massimo a 14.000 € per i soggetti diversi dalle persone fisiche; per il risparmiatore privato la nota non indica alcun massimo.
 
-- **È proporzionale al periodo:** se le comunicazioni sono periodiche nel corso dell'anno, oppure il rapporto si apre o si chiude in corso d'anno, l'imposta è rapportata al periodo rendicontato, cioè ai giorni effettivi (nota 3-ter e Circolare 48/E del 2012). L'anno di riferimento è l'anno civile.
+- **È proporzionale al periodo:** se le comunicazioni sono periodiche, l'imposta è rapportata al periodo rendicontato (nota 3-ter); se il rapporto si apre o si chiude in corso d'anno, ai giorni effettivi rendicontati (Circolare 48/E del 2012). L'anno di riferimento è l'anno civile.
 
 - **Senza rendiconto** l'imposta si applica comunque una volta l'anno, al 31 dicembre o alla chiusura del rapporto (nota 3-ter; Circolare 48/E e Risposta n. 496 del 2019).
 
-- **Non dipende dal risultato:** si paga anche se il portafoglio è in perdita, sul valore del momento.
+- **Non dipende dal risultato:** si paga anche se il portafoglio è in perdita.
 
-- **Esenzioni previste dal comma 2-ter:** l'imposta non è dovuta per le comunicazioni ricevute ed emesse dai fondi pensione, dai prodotti pensionistici individuali paneuropei (PEPP) e dai fondi sanitari. Nel testo letto non risulta alcuna esenzione per i titoli di Stato, BTP compresi: il comma 2-ter esenta le comunicazioni di fondi pensione, PEPP e fondi sanitari, e la nota 3-ter cita i buoni postali fruttiferi. Controlla comunque il rendiconto del tuo intermediario.
+- **Esenzioni:** il comma 2-ter esenta le comunicazioni ricevute ed emesse dai fondi pensione, dai prodotti pensionistici individuali paneuropei e dai fondi sanitari. La nota 3-ter, che include i buoni postali fruttiferi tra i prodotti finanziari, esenta i buoni postali fruttiferi di valore di rimborso complessivo non superiore a 5.000 € (esclusi quelli cartacei emessi prima del 1° gennaio 2009, per i quali l'imposta è calcolata sul valore nominale). Nelle note 3-bis e 3-ter, lette per intero, non risulta alcuna esenzione per i titoli di Stato, BTP compresi; per il comma 2-ter questa guida riporta solo le esenzioni elencate qui sopra. Controlla comunque il rendiconto del tuo intermediario.
 
 ## Quando e come viene pagata
 
-L'imposta è applicata dall'ente gestore; per individuarlo la Risposta n. 496 del 2019 richiama il DM 24 maggio 2012. Se il rendiconto è periodico, l'imposta di ogni periodo si calcola sui giorni di quel periodo; se non ci sono rendiconti, si applica al 31 dicembre o alla chiusura del rapporto. Per intermediari esteri questa guida non dà indicazioni. Per sapere come e quando ti viene addebitata, controlla la documentazione e l'estratto del tuo intermediario.
+L'imposta è applicata dall'ente gestore; per individuarlo la Risposta n. 496 del 2019 richiama il DM 24 maggio 2012. Se il rendiconto è periodico, l'imposta è rapportata al periodo rendicontato; se non ci sono rendiconti, si applica al 31 dicembre o alla chiusura del rapporto. Per intermediari esteri questa guida non dà indicazioni. Per sapere come e quando ti viene addebitata, controlla la documentazione e l'estratto del tuo intermediario.
 
 ## Esempio numerico (2026)
 
@@ -65,9 +65,9 @@ Ipotesi: aliquota 0,2%, persona fisica, valore del deposito pari al valore di me
 
 "Il prezzo è ciò che paghi; il valore è ciò che ricevi."
 
-Frase di Benjamin Graham, riportata da Warren Buffett nella lettera agli azionisti del 2008 (traduzione libera)
+Frase di Benjamin Graham, riportata da Warren Buffett nella lettera agli azionisti sull'esercizio 2008 (traduzione libera)
 
-Un esempio di tutti i giorni: è come un abbonamento pagato a giorni. Se apri il conto a metà anno, l'imposta è rapportata ai giorni di possesso, quindi in quel primo anno paghi circa la metà.
+Un esempio di tutti i giorni: è come un abbonamento pagato a giorni. Se apri il conto a metà anno, l'imposta è rapportata ai giorni effettivi rendicontati: a parità di valore, se il rapporto dura circa mezzo anno paghi circa la metà.
 
 ## Quanto pesa su un PAC: una simulazione
 
@@ -85,9 +85,9 @@ Il bollo, da solo, è un costo contenuto. Però si ripete ogni anno e si somma a
 
 - **Leggi le condizioni del broker:** controlla nel documento informativo come viene applicato il bollo al tuo conto. Se stai ancora scegliendo, vedi [come aprire un conto per investire](/come-aprire-un-conto-per-investire-guida-2026/).
 
-- **Controlla il rendiconto del tuo intermediario:** l'importo indicato dovrebbe corrispondere allo 0,2% del valore dei prodotti finanziari, rapportato ai giorni del periodo rendicontato.
+- **Controlla il rendiconto del tuo intermediario:** l'importo indicato dovrebbe corrispondere allo 0,2% del valore dei prodotti finanziari, rapportato al periodo rendicontato.
 
-- **Mettilo nei conti:** se confronti ETF e titoli di Stato, ricorda che per i titoli di Stato non risulta un'esenzione nell'art. 13 (vedi [ETF o BTP: differenze](/etf-o-btp-differenze-quando-scegliere/)).
+- **Mettilo nei conti:** se confronti ETF e titoli di Stato, ricorda che per i titoli di Stato non risulta un'esenzione nelle note 3-bis e 3-ter dell'art. 13 (vedi [ETF o BTP: differenze](/etf-o-btp-differenze-quando-scegliere/)).
 
 ## Casi particolari
 
@@ -97,15 +97,15 @@ Questa guida descrive il caso più semplice: persona fisica con un intermediario
 
 ### Il bollo si paga anche se perdo sull'investimento?
 
-Sì. Si calcola sul valore dei prodotti finanziari, non sul guadagno: con un portafoglio in perdita si paga comunque, sul valore più basso.
+Sì. Si calcola sul valore dei prodotti finanziari, non sul guadagno: con un portafoglio in perdita si paga comunque.
 
 ### C'è un importo minimo per chi ha pochi soldi investiti?
 
-Per i prodotti finanziari, dal 2014 la nota 3-ter non prevede un minimo: l'imposta è proporzionale (per esempio 10 € su 5.000 €). Il minimo di 34,20 € per i prodotti finanziari valeva solo nel 2012 e nel 2013. I 34,20 € annui di oggi riguardano il conto corrente e i libretti di risparmio delle persone fisiche.
+Per i prodotti finanziari, dal 2014 la nota 3-ter non prevede un minimo: l'imposta è proporzionale (per esempio 10 € su 5.000 €). Fa eccezione solo il caso dei buoni postali fruttiferi cartacei emessi prima del 1° gennaio 2009, per i quali l'imposta è dovuta in misura minima di 1,81 €. Il minimo di 34,20 € per i prodotti finanziari valeva solo nel 2012 e nel 2013. I 34,20 € annui di oggi riguardano il conto corrente e i libretti delle persone fisiche.
 
 ### Il bollo si paga anche sui BTP?
 
-Nel testo dell'art. 13 non risulta alcuna esenzione per i titoli di Stato: il comma 2-ter esenta le comunicazioni di fondi pensione, PEPP e fondi sanitari e la nota 3-ter cita i buoni postali fruttiferi. Controlla il rendiconto del tuo intermediario.
+Nelle note 3-bis e 3-ter dell'art. 13, lette per intero, non risulta alcuna esenzione per i titoli di Stato. Tra le esenzioni previste ci sono le comunicazioni di fondi pensione, prodotti pensionistici individuali paneuropei e fondi sanitari (comma 2-ter) e i buoni postali fruttiferi fino a 5.000 € di valore di rimborso, con l'eccezione di quelli cartacei emessi prima del 2009 (nota 3-ter). Controlla il rendiconto del tuo intermediario.
 
 ### Chi applica il bollo?
 
@@ -117,7 +117,7 @@ L'imposta è applicata dall'ente gestore; per individuarlo la Risposta n. 496 de
 
 - Si calcola sul valore, non sui guadagni, quindi si paga anche in perdita.
 
-- Per i prodotti finanziari non c'è un minimo dal 2014; il tetto di 14.000 € riguarda solo chi non è persona fisica.
+- Per i prodotti finanziari la nota 3-ter non prevede un minimo dal 2014 (eccezione: buoni postali fruttiferi cartacei emessi prima del 2009, minimo 1,81 €); il tetto di 14.000 € riguarda solo chi non è persona fisica.
 
 - Su 20.000 € sono 40 € l'anno; in una simulazione PAC da 200 €/mese per 10 anni pesa circa 362 € a fine periodo.
 
@@ -132,7 +132,7 @@ Fonti consultate il 10 novembre 2026:
 - [DPR 26 ottobre 1972, n. 642, Allegato A, Tariffa parte I, art. 13, commi 2-bis e 2-ter e note 3-bis e 3-ter (Normattiva, testo vigente)](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1972-10-26;642~allA!vig=)
 - [Agenzia delle Entrate, Circolare n. 48/E del 21 dicembre 2012](https://www.agenziaentrate.gov.it/portale/documents/20143/299337/Circolare+48+imposta+bollo_cir48e+del+21+12+12.pdf/82024aae-3b12-b5e2-6800-9fc7a939dd8b?t=1360061709145) (prodotti finanziari interessati, valore di mercato, giorni del periodo rendicontato)
 - [Agenzia delle Entrate, Risposta a interpello n. 496 del 2019](https://www.agenziaentrate.gov.it/portale/documents/20143/2138217/Risposta+n.+496+del+2019.pdf/223e2545-9a05-a609-d111-d375ee121a7e) (riguarda i conti deposito di non residenti e richiama l'aliquota del 2 per mille del comma 2-ter, in vigore dal 2014, e l'applicazione al 31 dicembre o alla chiusura del rapporto)
-- [Warren Buffett, lettera agli azionisti di Berkshire Hathaway del 2008](https://www.berkshirehathaway.com/letters/2008ltr.pdf) (citazione di Benjamin Graham)
+- [Warren Buffett, lettera agli azionisti di Berkshire Hathaway sull'esercizio 2008](https://www.berkshirehathaway.com/letters/2008ltr.pdf) (citazione di Benjamin Graham)
 
 ---
 
