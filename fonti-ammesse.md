@@ -20,6 +20,13 @@ Questa è la lista delle uniche fonti su cui si può basare un dato nel blog. Og
 
 Valgono solo per i dati del prodotto a cui si riferiscono (costi, indice replicato, composizione).
 
+## Fonti primarie di libri e autori (aggiunte il 2026-11-10 su richiesta di Matteo)
+
+- berkshirehathaway.com (lettere agli azionisti di Berkshire Hathaway, per citazioni e idee di Warren Buffett)
+- siti degli editori dei libri citati (Hoepli, Harriman House, HarperCollins, ecc.)
+
+Valgono solo per dati bibliografici (autore, titolo, editore, anno, edizione) e per citazioni dirette dell'autore tratte dalla fonte primaria. Le interpretazioni delle idee di un libro restano opinione dell'autore del blog e vanno presentate come tali. Non servono per dati fiscali, finanziari o di mercato.
+
 ## Non ammesso come fonte unica
 
 Blog, forum, social, siti di confronto, giornali e testi generati da IA. Possono suggerire dove cercare, ma il dato va confermato su una fonte di questa lista.
