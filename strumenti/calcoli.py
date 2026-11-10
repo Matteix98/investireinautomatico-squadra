@@ -5,6 +5,7 @@ Uso da riga di comando:
     python strumenti/calcoli.py interesse <capitale> <anni> <tasso_annuo>
     python strumenti/calcoli.py pac <rata_mensile> <anni> <rendimento_annuo>
     python strumenti/calcoli.py bollo <valore> <aliquota>
+    python strumenti/calcoli.py pacbollo <rata_mensile> <anni> <rendimento_annuo> <aliquota_bollo>
 I tassi vanno espressi in forma decimale (5% = 0.05).
 """
 import sys
@@ -14,6 +15,7 @@ USO = (
     "  python strumenti/calcoli.py interesse <capitale> <anni> <tasso_annuo>\n"
     "  python strumenti/calcoli.py pac <rata_mensile> <anni> <rendimento_annuo>\n"
     "  python strumenti/calcoli.py bollo <valore> <aliquota>\n"
+    "  python strumenti/calcoli.py pacbollo <rata_mensile> <anni> <rendimento_annuo> <aliquota_bollo>\n"
     "I tassi sono decimali (5% = 0.05)."
 )
 
@@ -41,11 +43,27 @@ def bollo_conto_titoli(valore: float, aliquota: float) -> float:
     return round(valore * aliquota, 2)
 
 
+def pac_con_bollo(rata_mensile: float, anni: int, rendimento_annuo: float, aliquota_bollo: float) -> float:
+    """Valore finale di un PAC con bollo sottratto a fine di ogni anno (compreso l'ultimo).
+
+    Convenzioni: rendimento annuo effettivo convertito in tasso mensile
+    (1+r)^(1/12)-1, versamenti a fine mese, bollo = aliquota x valore a fine anno.
+    """
+    r = (1 + rendimento_annuo) ** (1 / 12) - 1
+    valore = 0.0
+    for mese in range(1, anni * 12 + 1):
+        valore = valore * (1 + r) + rata_mensile
+        if mese % 12 == 0:
+            valore *= 1 - aliquota_bollo
+    return round(valore, 2)
+
+
 def _principale(argv: list[str]) -> int:
     comandi = {
         "interesse": (interesse_composto, (float, int, float)),
         "pac": (pac_valore_finale, (float, int, float)),
         "bollo": (bollo_conto_titoli, (float, float)),
+        "pacbollo": (pac_con_bollo, (float, int, float, float)),
     }
     if not argv or argv[0] not in comandi:
         print(USO, file=sys.stderr)
