@@ -3,7 +3,7 @@
 Slug: 2026-11-13-broker-etf
 Bozza: bozze/2026-11-13-broker-etf.md
 Impronta sha256 della bozza: c704dbe4fb1de0f57859740502a7caea0bbca5daeaa29caa8c1eaa8ec519aaa6 (ricalcolata con sha256sum dal comando; uguale in verifica-1, verifica-2 e legale; io non ho una shell e non l'ho ricalcolata)
-ID WordPress: nessuno (bozza non ancora salvata su WordPress)
+ID WordPress: 1915 (salvato e programmato dal browser di Matteo: stato "future", 2026-11-20 06:00 UTC = 07:00 Europe/Rome, categoria Strumenti e broker; contenuto rilevato identico alla bozza approvata; foto ancora da inserire da Matteo)
 Data proposta (Europe/Rome): 2026-11-16 07:00 (lunedì, cadenza del progetto; da confermare)
 
 ## Titolo
