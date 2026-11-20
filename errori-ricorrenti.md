@@ -9,3 +9,5 @@ Aggiungi una riga per errore: cosa è stato sbagliato, cosa è corretto, fonte.
 - Gli input ipotetici di un esempio di calcolo (rendimento, capitale, anni) vanno marcati "ipotesi dichiarata" in modo uniforme nelle due verifiche: se uno dei due li segna "non verificabile" il semaforo è Rosso (ciclo 2026-11-19-etf-fondo-comune).
 - Nella pagina Banca d'Italia "I fondi comuni di investimento" i "costi per le operazioni" sono costi sostenuti dal fondo, non quelli che l'investitore paga per comprare/vendere un ETF; lo 0,3% degli ETF è attribuito alla Banca d'Italia, solo l'1,5% all'ESMA.
 - L'editor SEO non deve aggiungere frasi in prima persona dopo le verifiche.
+- Le citazioni vanno attribuite alla pagina in cui stanno davvero e riportate letterali (es. "Altre si fidano", plurale); non attribuire alla fonte frasi che non ci sono (ciclo 2026-11-20-errori-primo-anno).
+- Evitare nel testo la formula "senza rischi" (controlli.py la blocca come promessa di rendimento) e il termine interno "scheda" (ciclo 2026-11-20-errori-primo-anno).

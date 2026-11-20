@@ -14,6 +14,6 @@ Stati:
 | Come scegliere un broker per investire in ETF: cosa guardare oltre alle commissioni | usato: programmato 2026-11-20 07:00 (WP id 1915) |
 | Diversificazione spiegata semplice: perché non basta un solo ETF (con un esempio di numeri) | in-corso |
 | ETF o fondo comune: differenze di costo e di gestione (Rosso 2026-11-19: verifiche non concordi su input ipotetici dell esempio; bozza in bozze/2026-11-19-etf-fondo-comune.md) | bloccato |
-| Gli errori più comuni del primo anno di investimento | libero |
+| Gli errori più comuni del primo anno di investimento | in-corso |
 | Orizzonte temporale: quanti anni servono per investire in azioni | libero |
 | Cos'è il tracking error di un ETF, in parole semplici | libero |
