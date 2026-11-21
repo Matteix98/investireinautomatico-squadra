@@ -15,5 +15,5 @@ Stati:
 | Diversificazione spiegata semplice: perché non basta un solo ETF (con un esempio di numeri) | in-corso |
 | ETF o fondo comune: differenze di costo e di gestione (Rosso 2026-11-19: verifiche non concordi su input ipotetici dell esempio; bozza in bozze/2026-11-19-etf-fondo-comune.md) | bloccato |
 | Gli errori più comuni del primo anno di investimento | in-corso |
-| Orizzonte temporale: quanti anni servono per investire in azioni | libero |
+| Orizzonte temporale: quanti anni servono per investire in azioni | in-corso |
 | Cos'è il tracking error di un ETF, in parole semplici | libero |
