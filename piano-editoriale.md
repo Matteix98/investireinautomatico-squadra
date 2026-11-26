@@ -16,4 +16,4 @@ Stati:
 | ETF o fondo comune: differenze di costo e di gestione (Rosso 2026-11-19: verifiche non concordi su input ipotetici dell esempio; bozza in bozze/2026-11-19-etf-fondo-comune.md) | bloccato |
 | Gli errori più comuni del primo anno di investimento | in-corso |
 | Orizzonte temporale: quanti anni servono per investire in azioni | in-corso |
-| Cos'è il tracking error di un ETF, in parole semplici | libero |
+| Cos'è il tracking error di un ETF, in parole semplici (Rosso 2026-11-26: manca verifica-2; nessuna fonte ammessa per la definizione; bozza in bozze/2026-11-26-tracking-error-etf.md) | bloccato |

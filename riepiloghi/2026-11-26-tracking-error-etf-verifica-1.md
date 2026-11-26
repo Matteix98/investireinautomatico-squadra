@@ -1,0 +1,49 @@
+# Verifica 1 - 2026-11-26-tracking-error-etf
+
+Bozza: /home/claude/investireinautomatico-squadra/bozze/2026-11-26-tracking-error-etf.md
+Data consultazione: 2026-11-26. Verificatore: verificatore-fonti (prima verifica). La bozza non è stata modificata.
+
+Esiti ammessi: OK, corretto, non verificabile. Gli input dell'esempio sono "ipotesi dichiarata" (uniforme, come da errori-ricorrenti.md); i risultati sono output di strumenti/calcoli.py.
+
+| affermazione | fonte | tipo fonte | data fonte | data consultazione | esito | valore trovato |
+|---|---|---|---|---|---|---|
+| Voce "ETF (Exchange Traded Funds)": gli ETF sono "Fondi e società di investimento negoziati in borsa" | https://economiapertutti.bancaditalia.it/strumenti/glossario/etf-exchange-traded-funds/ | primaria ufficiale | ultima modifica 2024-11-22 (oltre 12 mesi) | 2026-11-26 | OK | "Fondi e società di investimento negoziati in borsa e che quindi possono essere acquistati e venduti in tempo reale..." (citazione bozza è un estratto fedele) |
+| Stessa voce: "Sono caratterizzati da bassi costi di gestione." | stessa pagina | primaria ufficiale | 2024-11-22 | 2026-11-26 | OK | "Sono caratterizzati da bassi costi di gestione." |
+| Glossario lettera E: gli ETF "replicano l'andamento di un indice di mercato" | https://economiapertutti.bancaditalia.it/strumenti/glossario/index.html?letter=E | primaria ufficiale | data non indicata in pagina (la voce corrispondente è del 2024-11-22) | 2026-11-26 | corretto | Il testo è "Di solito, gli ETF replicano l'andamento di un indice di mercato (ad esempio, un indice azionario)...". La bozza omette "Di solito" e lo presenta come regola: da riportare nel contesto (errori-ricorrenti, riga sul contesto delle frasi). La frase è presente anche nella pagina della voce ETF. |
+| "L'idea, quindi, è che l'ETF non cerchi di battere il mercato: prova a seguire un indice" | stesse pagine | primaria ufficiale | 2024-11-22 | 2026-11-26 | non verificabile | La fonte dice solo "di solito replicano l'andamento di un indice". Il "non cerca di battere il mercato" è inferenza dell'autore, non presente nella fonte. Va tolto o marcato come opinione. |
+| Glossario "Le donne contano", voce BENCHMARK: "Indice o parametro di riferimento." | https://economiapertutti.bancaditalia.it/documenti/percorsi-formativi/Le%20donne%20contano_Glossario.pdf | primaria ufficiale | data non indicata | 2026-11-26 | OK | "Indice o parametro di riferimento." (la voce aggiunge che i benchmark sono spesso indici di mercato, usati come termine di paragone) |
+| "benchmark e indice di riferimento, in questo contesto, sono la stessa cosa" | stesso PDF | primaria ufficiale | data non indicata | 2026-11-26 | corretto | La fonte dice "indice o parametro di riferimento" e "spesso indici di mercato": non sono sempre la stessa cosa. Riformulare (es. "spesso coincide"). |
+| Pagina "I fondi comuni di investimento": il gestore "investe in modo che il portafoglio del fondo rispecchi la composizione dell'indice" | https://economiapertutti.bancaditalia.it/aree-tematiche/risparmio-e-investimenti/i-fondi-comuni-di-investimento/index.html | primaria ufficiale | data non indicata in pagina | 2026-11-26 | OK | "Per far ciò, investe in modo che il portafoglio del fondo rispecchi la composizione dell'indice." (riferito alla gestione passiva dei fondi, non solo agli ETF) |
+| Nella stessa pagina i costi sono sostenuti dal fondo, non quelli che l'investitore paga per comprare/vendere l'ETF | stessa pagina | primaria ufficiale | data non indicata | 2026-11-26 | OK | "i costi sostenuti dal fondo per comprare o vendere gli strumenti finanziari", pagati con prelievo dal patrimonio del fondo (quindi pesano indirettamente sull'investitore). Coerente con errori-ricorrenti. |
+| Pagina "I costi degli investimenti: un freno ai rendimenti" (27 gennaio 2026), frase "Le spese riducono infatti il rendimento netto anno dopo anno" | https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/i-costi-degli-investimenti-un-freno-ai-rendimenti/ | primaria ufficiale | 2026-01-27 | 2026-11-26 | OK | Titolo e data corrispondono; frase letterale presente nella sezione "Cosa paghiamo davvero quando investiamo tramite fondi" |
+| "Un indice è un numero che si calcola, un ETF ha costi di gestione che pesano sul rendimento; un attrito che l'indice non ha" | pagina costi + glossario ETF | primaria ufficiale | 2026-01-27 / 2024-11-22 | 2026-11-26 | non verificabile | Spiegazione dell'autore. Le fonti dicono che le spese riducono il rendimento netto e che gli ETF hanno costi di gestione, ma non che l'indice "non ha attriti". Segnalare come opinione. |
+| Nessuna delle fonti contiene una definizione di "tracking error" o "tracking difference" | pagine Banca d'Italia e factsheet | primaria ufficiale / emittente | varie | 2026-11-26 | non verificabile | Assenza confermata solo per la pagina fondi comuni e per il factsheet. Per le altre pagine (voce ETF, glossario E, PDF "Le donne contano", pagina costi) non letta l'intera pagina in modo esaustivo (lettura tramite estrazione): affermazione prudente, ma non dimostrata. |
+| Definizione di tracking error: "scostamento del rendimento dell'ETF dal suo benchmark" | nessuna fonte ammessa | altro | n/a | 2026-11-26 | non verificabile | Dichiarata nella bozza come spiegazione dell'autore, non attribuita. Nessuna fonte ammessa la contiene. Resta da non presentare come dato. |
+| Altre cause dello scostamento esistono ma non sono spiegate | n/a | n/a | n/a | 2026-11-26 | non verificabile | Nessuna affermazione verificabile (omissione dichiarata) |
+| Factsheet iShares Core MSCI World UCITS ETF: performance al 30 settembre 2026 | https://www.ishares.com/gls-download/literature/fact-sheet/swda-ishares-core-msci-world-ucits-etf-fund-fact-sheet-en-gb.pdf | emittente | 2026-09-30 (performance) | 2026-11-26 | OK | "as at: 30-Sep-2026" |
+| Stesso factsheet: altri dati al 5 ottobre 2026 | stesso factsheet | emittente | 2026-10-05 | 2026-11-26 | OK | "All other data as at 05-Oct-2026" |
+| Factsheet: "seeks to track the performance of an index composed of companies from developed countries" | stesso factsheet | emittente | 2026-10-05 | 2026-11-26 | OK | Frase presente (l'estrazione è tramite lettura automatica del PDF; confermare la grafia esatta sul PDF prima di pubblicare) |
+| Factsheet: "Benchmark : MSCI World Index (Net)" | stesso factsheet | emittente | 2026-10-05 | 2026-11-26 | OK | MSCI World Index (Net) |
+| Factsheet: "Total Expense Ratio : 0.20%" | stesso factsheet | emittente | 2026-10-05 | 2026-11-26 | OK | TER 0,20% |
+| Nel factsheet non compaiono "tracking error" né "tracking difference" | stesso factsheet | emittente | 2026-10-05 | 2026-11-26 | OK | Termini assenti; presente solo "track" nell'obiettivo del fondo |
+| Il factsheet riporta i rendimenti del fondo e del benchmark anno per anno | stesso factsheet | emittente | 2026-10-05 | 2026-11-26 | OK | Tabella annuale 2016-2025 fondo vs benchmark (es. 2025: 21,16 vs 21,09) |
+| Nome prodotto "iShares Core MSCI World UCITS ETF" | stesso factsheet | emittente | 2026-10-05 | 2026-11-26 | OK | Titolo del factsheet: iShares Core MSCI World UCITS ETF |
+| Ipotesi: capitale 10000 euro | n/a | n/a | n/a | 2026-11-26 | OK (ipotesi dichiarata) | Input dell'esempio, non un dato |
+| Ipotesi: 10 anni | n/a | n/a | n/a | 2026-11-26 | OK (ipotesi dichiarata) | Input dell'esempio |
+| Ipotesi: indice al 7% annuo | n/a | n/a | n/a | 2026-11-26 | OK (ipotesi dichiarata) | Input dell'esempio |
+| Ipotesi: ETF al 6,8% annuo (0,2 punti in meno) | n/a | n/a | n/a | 2026-11-26 | OK (ipotesi dichiarata) | Input dell'esempio; la bozza dichiara che 0,2 richiama il TER ma è scelta dell'autore |
+| Risultato: 10000 euro al 7% per 10 anni = 19671.51 euro | strumenti/calcoli.py (interesse 10000 10 0.07) | altro (calcolo) | n/a | 2026-11-26 | OK | Output di calcoli.py come indicato dal comando. Controllo manuale: 10000 x 1,07^10 = 19671,51 |
+| Risultato: 10000 euro al 6,8% per 10 anni = 19306.9 euro | strumenti/calcoli.py (interesse 10000 10 0.068) | altro (calcolo) | n/a | 2026-11-26 | OK | Output di calcoli.py come indicato dal comando. Controllo manuale approssimato: 1,068^10 ≈ 1,93069 (coerente con 19306,9). Non ho potuto rieseguire lo script in questa sessione (nessuno strumento di esecuzione). |
+| Differenza di 364,61 euro | calcolo dell'autore (19671.51 - 19306.9) | altro (calcolo) | n/a | 2026-11-26 | OK | 19671,51 - 19306,90 = 364,61 |
+| Riga del front matter e sezione "Fonti" in fondo con i link | bozza | n/a | n/a | 2026-11-26 | OK | Sezione "Fonti" presente nel corpo con tutti e 6 i link (errori-ricorrenti, riga 1) |
+
+## Segnalazioni per il redattore (la bozza non è stata modificata)
+
+1. Citazione "replicano l'andamento di un indice di mercato": la fonte dice "Di solito, gli ETF replicano...". Riportare "Di solito" o parafrasare senza virgolette.
+2. "L'ETF non cerchi di battere il mercato" non è nella fonte: togliere o presentare come opinione.
+3. "Benchmark e indice di riferimento sono la stessa cosa": la fonte dice "indice o parametro di riferimento" e che i benchmark sono "spesso indici di mercato". Attenuare.
+4. "Un indice non ha attriti" è opinione dell'autore, non fonte.
+5. La voce ETF di Banca d'Italia risulta modificata il 2024-11-22 (oltre 12 mesi): punto di Giallo secondo semaforo.md. Le pagine "fondi comuni" e il PDF non riportano data: data fonte non verificabile.
+6. La definizione di tracking error resta senza fonte ammessa: la bozza la dichiara come spiegazione dell'autore, il che è coerente, ma per il semaforo il dato resta "non verificabile" (non fiscale, quindi Giallo e non Rosso).
+7. La bozza chiama "Banca d'Italia" il dominio economiapertutti.bancaditalia.it, ammesso (sottodominio di bancaditalia.it).
+8. Le citazioni del factsheet sono state lette tramite estrazione automatica del PDF: il secondo verificatore dovrebbe confermare le grafie esatte.
