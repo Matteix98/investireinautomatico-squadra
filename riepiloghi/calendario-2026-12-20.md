@@ -13,7 +13,7 @@
 - Le tre bozze gialle in attesa non risultano tra gli articoli pubblicati (ricerca per titolo sull'API: nessuna corrispondenza).
 
 ## Bozze nel repo (riepiloghi degli ultimi 10 giorni, dal 10 al 20/12)
-- Riepiloghi con semaforo: **0**. Ci sono solo le note "nessun argomento libero" del 11, 12, 17, 18 e 19/12 (per il 10/12 non c'è una nota).
+- Riepiloghi con semaforo: **0**. Ci sono solo le note "nessun argomento libero" del 10, 11, 12, 17, 18 e 19/12.
 - File "-pubblicazione.md" o note di approvazione recenti: nessuna. L'unico file "-pubblicazione.md" è del 10/11 (imposta di bollo, v15), vecchio.
 - Rosse: nessuna negli ultimi 10 giorni. Le due rosse più vecchie restano bloccate nel piano: ETF o fondo comune (19/11, verifiche non concordi sui dati ipotetici dell'esempio) e tracking error (26/11, manca la seconda verifica e nessuna fonte ammessa per la definizione).
 
